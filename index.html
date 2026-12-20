@@ -1,142 +1,2076 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="midnight" data-layout="pc">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#101827">
-<title>NEXORA SHOPMASTER POS</title>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>NEXORA SHOPMASTER POS — Nilupul Sandaruwan</title>
 <style>
-:root{--bg:#0b1220;--panel:#121d30;--panel2:#18263d;--text:#edf4ff;--muted:#91a2bb;--line:#263750;--accent:#22d3ee;--accent2:#3b82f6;--good:#34d399;--bad:#fb7185;--warn:#fbbf24;--shadow:0 18px 45px #0005}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 Inter,Segoe UI,Arial,sans-serif}body.light{--bg:#f3f6fb;--panel:#fff;--panel2:#edf2f9;--text:#172338;--muted:#64748b;--line:#d9e2ef;--shadow:0 12px 32px #1d35571a}body.purple{--bg:#160f2c;--panel:#21183d;--panel2:#302252;--accent:#c4b5fd;--accent2:#8b5cf6;--line:#49386b}
-button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:10px;padding:10px 14px;background:var(--accent2);color:white;font-weight:650}button:hover{filter:brightness(1.1)}button.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line)}button.danger{background:#be3450}button.good{background:#07845e}button.small{padding:6px 9px;font-size:12px}.muted{color:var(--muted)}.hidden{display:none!important}
-#login{min-height:100vh;display:grid;place-items:center;padding:20px;background:radial-gradient(circle at 20% 20%,#2563eb55,transparent 35%),radial-gradient(circle at 80% 80%,#06b6d455,transparent 30%),var(--bg)}
-.login-card{width:min(420px,100%);background:var(--panel);border:1px solid var(--line);padding:30px;border-radius:22px;box-shadow:var(--shadow)}.brand{display:flex;align-items:center;gap:12px;font-size:20px;font-weight:850;letter-spacing:.3px}.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,var(--accent2),var(--accent));display:grid;place-items:center;color:#07111f;font-weight:900}
-input,select,textarea{width:100%;background:var(--bg);border:1px solid var(--line);color:var(--text);padding:10px 12px;border-radius:9px;outline:none}input:focus,select:focus,textarea:focus{border-color:var(--accent)}label{display:block;color:var(--muted);font-size:12px;margin:10px 0 5px}.fieldrow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-#app{display:grid;grid-template-columns:245px 1fr;min-height:100vh}.sidebar{background:var(--panel);border-right:1px solid var(--line);padding:18px 13px;position:sticky;top:0;height:100vh;overflow:auto}.sidebar .brand{padding:5px 8px 22px}.navgroup{font-size:10px;color:var(--muted);letter-spacing:1.5px;padding:14px 10px 6px}.nav{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:transparent;color:var(--muted);margin:3px 0;padding:11px;border-radius:10px;font-weight:600}.nav.active,.nav:hover{background:var(--panel2);color:var(--text)}.nav.active{box-shadow:inset 3px 0 var(--accent)}
-.main{min-width:0}.topbar{height:70px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 24px;background:var(--panel);position:sticky;top:0;z-index:5}.top-actions{display:flex;align-items:center;gap:10px}.content{padding:24px;max-width:1500px;margin:auto}.pagehead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px}.pagehead h1{font-size:24px;margin:0}.pagehead p{margin:4px 0;color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:17px;box-shadow:var(--shadow)}.stat{font-size:25px;font-weight:850;margin:8px 0 2px}.statlabel{color:var(--muted);font-size:12px}.card h3{margin:0 0 14px;font-size:15px}.twocol{display:grid;grid-template-columns:1.15fr .85fr;gap:15px;margin-top:15px}.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.toolbar input{max-width:260px}.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:12px}table{border-collapse:collapse;width:100%;min-width:600px}th,td{padding:11px 12px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}th{font-size:11px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);background:var(--panel2)}td{font-size:13px}tr:last-child td{border-bottom:0}.pill{display:inline-block;padding:3px 8px;border-radius:20px;background:var(--panel2);font-size:11px}.positive{color:var(--good)}.negative{color:var(--bad)}.poslayout{display:grid;grid-template-columns:1.2fr .8fr;gap:15px}.productresults{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px;max-height:440px;overflow:auto}.producttile{padding:12px;text-align:left;background:var(--panel2);color:var(--text);border:1px solid var(--line)}.producttile strong{display:block}.producttile small{color:var(--muted)}.cartline{display:grid;grid-template-columns:1fr 70px 75px 28px;gap:7px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}.cartline input{padding:6px}.totalrow{display:flex;justify-content:space-between;padding:7px 0}.grand{font-size:22px;font-weight:850;border-top:1px solid var(--line);margin-top:8px;padding-top:12px}.empty{text-align:center;color:var(--muted);padding:28px}.modalback{position:fixed;inset:0;background:#0009;display:grid;place-items:center;padding:15px;z-index:20}.modal{width:min(620px,100%);max-height:90vh;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:20px;box-shadow:var(--shadow)}.modalhead{display:flex;justify-content:space-between;align-items:center}.modalhead h2{margin:0}.actions{display:flex;gap:7px;justify-content:flex-end;margin-top:16px}.toast{position:fixed;bottom:20px;right:20px;background:var(--panel);border:1px solid var(--line);box-shadow:var(--shadow);padding:13px 17px;border-radius:12px;z-index:40}.badge{color:var(--good);font-size:12px}.chart{display:flex;align-items:end;gap:7px;height:130px;padding-top:12px}.barcol{flex:1;display:flex;flex-direction:column;justify-content:end;align-items:center;gap:5px;height:100%}.bar{width:100%;max-width:35px;border-radius:6px 6px 0 0;background:linear-gradient(var(--accent),var(--accent2));min-height:2px}.barcol small{font-size:10px;color:var(--muted)}.mobilemenu{display:none}
-@media(max-width:950px){#app{grid-template-columns:1fr}.sidebar{position:fixed;left:-260px;top:0;width:245px;z-index:15;transition:.2s}.sidebar.open{left:0}.mobilemenu{display:inline-flex}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.twocol,.poslayout{grid-template-columns:1fr}.topbar{padding:0 14px}.content{padding:15px}.top-actions .hide-mobile{display:none}}
-@media(max-width:520px){.grid{grid-template-columns:1fr 1fr;gap:8px}.card{padding:12px}.stat{font-size:19px}.pagehead{align-items:flex-start;flex-direction:column}.productresults{grid-template-columns:1fr}.fieldrow{grid-template-columns:1fr}.topbar{height:60px}}
+  :root {
+    --bg: #070d19;
+    --bg-elev: #0e182d;
+    --panel: rgba(16, 28, 52, 0.82);
+    --panel-solid: #12203b;
+    --panel-2: rgba(24, 41, 74, 0.88);
+    --text: #eef6ff;
+    --muted: #94a9c9;
+    --border: rgba(125, 211, 252, 0.22);
+    --accent: #06b6d4;
+    --accent-2: #38bdf8;
+    --accent-text: #04131e;
+    --success: #10b981;
+    --warn: #f59e0b;
+    --danger: #ef4444;
+    --shadow: 0 18px 45px rgba(0, 0, 0, 0.45);
+    --radius: 16px;
+    --touch-min: 52px;
+    --font-main: "Segoe UI", system-ui, -apple-system, "Noto Sans Sinhala", Roboto, sans-serif;
+  }
+
+  [data-theme="light"] {
+    --bg: #f1f5f9;
+    --bg-elev: #ffffff;
+    --panel: rgba(255, 255, 255, 0.94);
+    --panel-solid: #ffffff;
+    --panel-2: #e2e8f0;
+    --text: #0f172a;
+    --muted: #475569;
+    --border: rgba(37, 99, 235, 0.2);
+    --accent: #2563eb;
+    --accent-2: #0284c7;
+    --accent-text: #ffffff;
+    --shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+  }
+
+  [data-theme="purple"] {
+    --bg: #120826;
+    --bg-elev: #1d0d3d;
+    --panel: rgba(36, 17, 74, 0.84);
+    --panel-solid: #26124d;
+    --panel-2: rgba(58, 28, 117, 0.9);
+    --text: #f5f3ff;
+    --muted: #c4b5fd;
+    --border: rgba(196, 181, 253, 0.26);
+    --accent: #a855f7;
+    --accent-2: #6366f1;
+    --accent-text: #ffffff;
+    --shadow: 0 20px 50px rgba(12, 3, 33, 0.55);
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    background: radial-gradient(circle at top right, color-mix(in srgb, var(--accent) 18%, transparent), transparent 45%), var(--bg);
+    color: var(--text);
+    font-family: var(--font-main);
+    font-size: 15px;
+    line-height: 1.45;
+  }
+
+  button, input, select, textarea {
+    font-family: inherit;
+    color: inherit;
+  }
+
+  button {
+    cursor: pointer;
+    border: 1px solid var(--border);
+    background: var(--panel-2);
+    border-radius: 12px;
+    min-height: var(--touch-min);
+    padding: 10px 16px;
+    font-weight: 600;
+    transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+  button:hover { border-color: var(--accent); }
+  button:active { transform: scale(0.97); }
+  button.primary {
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    color: var(--accent-text);
+    border: none;
+    box-shadow: 0 6px 18px color-mix(in srgb, var(--accent) 35%, transparent);
+  }
+  button.success { background: var(--success); color: #052016; border: none; }
+  button.danger { background: var(--danger); color: #fff; border: none; }
+  button.warn { background: var(--warn); color: #1f1300; border: none; }
+  button.ghost { background: transparent; }
+  button.sm { min-height: 38px; padding: 6px 12px; font-size: 13px; border-radius: 10px; }
+
+  input, select, textarea {
+    width: 100%;
+    min-height: 46px;
+    padding: 10px 14px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--bg-elev);
+    outline: none;
+  }
+  input:focus, select:focus, textarea:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 20%, transparent);
+  }
+
+  .hidden { display: none !important; }
+  .muted { color: var(--muted); font-size: 13px; }
+  .mono { font-variant-numeric: tabular-nums; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .badge {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700;
+    background: color-mix(in srgb, var(--accent) 18%, transparent);
+    border: 1px solid var(--border);
+  }
+  .badge.ok { background: rgba(16, 185, 129, 0.18); color: #34d399; border-color: rgba(16,185,129,0.4); }
+  .badge.warn { background: rgba(245, 158, 11, 0.2); color: #fbbf24; border-color: rgba(245,158,11,0.4); }
+  .badge.bad { background: rgba(239, 68, 68, 0.2); color: #f87171; border-color: rgba(239,68,68,0.4); }
+
+  /* Topbar */
+  .topbar {
+    position: sticky; top: 0; z-index: 40;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 10px 16px;
+    background: var(--panel);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+  }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .brand-logo {
+    width: 44px; height: 44px; border-radius: 13px;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    color: var(--accent-text); display: grid; place-items: center; font-weight: 900; font-size: 20px;
+  }
+  .brand-title { font-weight: 800; font-size: 17px; letter-spacing: 0.4px; }
+  .brand-sub { font-size: 11px; color: var(--muted); }
+  .top-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .top-controls select, .top-controls button { min-height: 40px; padding: 6px 12px; font-size: 13px; }
+  .top-controls select { width: auto; min-width: 120px; }
+
+  /* Layout modes */
+  .app-shell { display: flex; min-height: calc(100vh - 66px); }
+  .sidebar {
+    width: 248px; flex-shrink: 0;
+    padding: 14px; display: flex; flex-direction: column; gap: 6px;
+    background: var(--panel); border-right: 1px solid var(--border);
+  }
+  .nav-btn {
+    width: 100%; justify-content: flex-start; min-height: 50px;
+    padding: 10px 14px; font-size: 14px; border-radius: 12px;
+  }
+  .nav-btn.active {
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    color: var(--accent-text); border: none;
+  }
+  .main-content { flex: 1; padding: 18px; overflow-x: hidden; max-width: 1600px; margin: 0 auto; width: 100%; }
+
+  /* Mobile Mode Override */
+  [data-layout="mobile"] .sidebar { display: none; }
+  [data-layout="mobile"] .main-content { padding: 12px 12px 92px; }
+  [data-layout="mobile"] .pos-grid { grid-template-columns: 1fr !important; }
+  [data-layout="mobile"] .kpi-grid { grid-template-columns: repeat(2, 1fr) !important; }
+  .mobile-bottom-nav {
+    display: none;
+    position: fixed; bottom: 0; left: 0; right: 0; z-index: 45;
+    background: var(--panel); backdrop-filter: blur(16px);
+    border-top: 1px solid var(--border);
+    padding: 6px; gap: 4px; justify-content: space-around;
+  }
+  [data-layout="mobile"] .mobile-bottom-nav { display: flex; }
+  .mobile-bottom-nav button {
+    flex: 1; flex-direction: column; gap: 2px; min-height: 54px; padding: 4px; font-size: 11px; border-radius: 10px;
+  }
+
+  /* PC Touch Enhancement */
+  [data-layout="pc"] .pos-product-card { min-height: 112px; padding: 14px; font-size: 15px; }
+  [data-layout="pc"] .qty-btn { min-width: 46px; min-height: 46px; font-size: 20px; }
+  [data-layout="pc"] .pay-big-btn { min-height: 64px; font-size: 17px; }
+
+  @media (max-width: 900px) {
+    .sidebar { display: none; }
+    .mobile-bottom-nav { display: flex; }
+    .main-content { padding-bottom: 92px; }
+  }
+
+  /* Cards & Grids */
+  .card {
+    background: var(--panel); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow);
+  }
+  .section-head {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 12px; margin-bottom: 14px;
+  }
+  .section-title { font-size: 20px; font-weight: 800; margin: 0; }
+  .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin-bottom: 16px; }
+  .kpi {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 14px;
+  }
+  .kpi-label { font-size: 12px; color: var(--muted); font-weight: 600; }
+  .kpi-val { font-size: 22px; font-weight: 900; margin-top: 4px; }
+
+  /* POS Grid */
+  .pos-grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 16px; align-items: start; }
+  .pos-toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  .pos-products {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: 10px;
+    max-height: 62vh; overflow-y: auto; padding-right: 4px;
+  }
+  .pos-product-card {
+    text-align: left; flex-direction: column; align-items: flex-start; justify-content: space-between;
+    gap: 6px; background: var(--panel-solid); min-height: 100px;
+  }
+  .pos-product-card .p-price { font-size: 16px; font-weight: 900; color: var(--accent-2); }
+  .pos-product-card .p-stock { font-size: 11px; color: var(--muted); }
+
+  .cart-table-wrap { max-height: 36vh; overflow-y: auto; border: 1px solid var(--border); border-radius: 12px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { padding: 10px 8px; border-bottom: 1px solid var(--border); text-align: left; }
+  th { background: var(--panel-2); position: sticky; top: 0; z-index: 2; }
+  .qty-box { display: inline-flex; align-items: center; gap: 6px; }
+  .qty-btn { min-width: 36px; min-height: 36px; padding: 0; font-size: 17px; }
+
+  .totals-box {
+    margin-top: 12px; padding: 14px; border-radius: 14px;
+    background: var(--panel-2); border: 1px solid var(--border);
+    display: grid; gap: 8px;
+  }
+  .total-row { display: flex; justify-content: space-between; align-items: center; }
+  .grand-total { font-size: 24px; font-weight: 900; color: var(--accent-2); }
+
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+  .form-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-bottom: 10px; }
+  label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; font-weight: 600; }
+
+  /* Login Overlay */
+  .login-wrap {
+    min-height: 100vh; display: grid; place-items: center; padding: 20px;
+  }
+  .login-card { width: 100%; max-width: 440px; padding: 28px; border-radius: 20px; }
+
+  /* Modal */
+  .modal-backdrop {
+    position: fixed; inset: 0; background: rgba(0, 0, 0, 0.65); backdrop-filter: blur(5px);
+    display: grid; place-items: center; z-index: 80; padding: 16px; overflow-y: auto;
+  }
+  .modal {
+    width: 100%; max-width: 720px; max-height: 90vh; overflow-y: auto;
+    background: var(--panel-solid); border: 1px solid var(--border); border-radius: 18px; padding: 20px;
+  }
+
+  /* Toast */
+  .toast-wrap { position: fixed; top: 76px; right: 16px; z-index: 120; display: flex; flex-direction: column; gap: 8px; max-width: 360px; }
+  .toast {
+    padding: 12px 16px; border-radius: 12px; font-weight: 600; font-size: 13px;
+    background: var(--panel-solid); border: 1px solid var(--accent); box-shadow: var(--shadow);
+  }
+  .toast.err { border-color: var(--danger); color: #fecaca; }
+  .toast.ok { border-color: var(--success); color: #a7f3d0; }
+
+  /* Chart */
+  canvas.chart { width: 100%; height: 220px; background: var(--bg-elev); border-radius: 12px; border: 1px solid var(--border); }
+
+  /* Print */
+  @media print {
+    body * { visibility: hidden !important; }
+    #printArea, #printArea * { visibility: visible !important; }
+    #printArea {
+      position: fixed; left: 0; top: 0; width: 100%; background: #fff; color: #000; padding: 12px;
+    }
+  }
 </style>
 </head>
 <body>
-<section id="login">
- <div class="login-card">
-  <div class="brand"><div class="logo">N</div><div>NEXORA <span style="color:var(--accent)">SHOPMASTER</span><div class="muted" style="font-size:11px;font-weight:500">POS & BUSINESS MANAGEMENT</div></div></div>
-  <h2 style="margin:28px 0 4px">Welcome back</h2><p class="muted">Sign in to manage your shops.</p>
-  <label>Username</label><input id="loginUser" autocomplete="username" value="admin">
-  <label>Password</label><input id="loginPass" type="password" autocomplete="current-password" placeholder="Enter password">
-  <button style="width:100%;margin-top:18px" onclick="login()">Sign in</button>
-  <p class="muted" style="font-size:11px;margin-top:15px">First login: admin / 12345. Change the password after signing in.</p>
-  <p id="loginError" class="negative"></p>
- </div>
-</section>
-<div id="app" class="hidden">
-<aside class="sidebar" id="sidebar">
- <div class="brand"><div class="logo">N</div><div>NEXORA<br><span style="font-size:11px;color:var(--accent)">SHOPMASTER POS</span></div></div>
- <div class="navgroup">WORKSPACE</div>
- <button class="nav active" data-page="dashboard">▦ Dashboard</button>
- <button class="nav" data-page="billing">▣ POS Billing</button>
- <button class="nav" data-page="products">▤ Products & Stock</button>
- <button class="nav" data-page="customers">♙ Customers</button>
- <button class="nav" data-page="expenses">↗ Expenses</button>
- <button class="nav" data-page="sales">▧ Sales History</button>
- <div class="navgroup">BUSINESS</div>
- <button class="nav" data-page="shops">⌂ Shop Management</button>
- <button class="nav" data-page="users">♙ Users & Access</button>
- <button class="nav" data-page="reports">▥ Reports Center</button>
- <button class="nav" data-page="backup">◫ Backup & Migration</button>
- <button class="nav" data-page="settings">⚙ Settings</button>
- <div style="padding:18px 8px;color:var(--muted);font-size:11px">Created by Nilupul Sandaruwan</div>
-</aside>
-<main class="main">
- <header class="topbar"><div class="toolbar"><button class="secondary mobilemenu" onclick="toggleSidebar()">☰</button><div><b id="topTitle">Dashboard</b><div class="muted" style="font-size:11px" id="saveState">● Saved</div></div></div><div class="top-actions"><select id="shopSwitch" onchange="switchShop(this.value)" style="max-width:190px"></select><button class="secondary hide-mobile" onclick="toggleTheme()">◐ Theme</button><button class="secondary" onclick="logout()">Logout</button></div></header>
- <div class="content" id="view"></div>
-</main>
+
+<!-- TOASTS -->
+<div id="toastWrap" class="toast-wrap"></div>
+
+<!-- LOGIN VIEW -->
+<div id="loginView" class="login-wrap">
+  <div class="card login-card">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;">
+      <div class="brand-logo">N</div>
+      <div>
+        <div class="brand-title">NEXORA SHOPMASTER POS</div>
+        <div class="brand-sub">Nilupul Sandaruwan • Offline-First Multi-Shop</div>
+      </div>
+    </div>
+    <div class="form-row">
+      <div>
+        <label id="lblLoginLang">Language</label>
+        <select id="loginLang" onchange="setLang(this.value)">
+          <option value="en">English</option>
+          <option value="si">සිංහල (Sinhala)</option>
+        </select>
+      </div>
+      <div>
+        <label id="lblLoginTheme">Theme</label>
+        <select id="loginTheme" onchange="setTheme(this.value)">
+          <option value="midnight">Midnight Dark</option>
+          <option value="light">Clean Light</option>
+          <option value="purple">Royal Purple</option>
+        </select>
+      </div>
+    </div>
+    <form onsubmit="handleLogin(event)">
+      <div style="margin-bottom:10px;">
+        <label data-i18n="username">Username</label>
+        <input id="loginUser" required autocomplete="username" value="admin" />
+      </div>
+      <div style="margin-bottom:14px;">
+        <label data-i18n="password">Password</label>
+        <input id="loginPass" type="password" required autocomplete="current-password" value="12345" />
+      </div>
+      <button type="submit" class="primary" style="width:100%;" data-i18n="loginBtn">Sign In</button>
+    </form>
+    <p class="muted" style="margin-top:12px;text-align:center;">
+      Initial Admin: <code>admin</code> / <code>12345</code> (Forced password change on first login)
+    </p>
+  </div>
 </div>
-<div id="modalHost"></div><div id="toastHost"></div>
+
+<!-- MAIN APP -->
+<div id="appShell" class="hidden">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-logo">N</div>
+      <div>
+        <div class="brand-title">NEXORA SHOPMASTER POS</div>
+        <div class="brand-sub"><span id="activeUserLabel"></span> • <span id="saveStatus" class="badge ok">Saved</span></div>
+      </div>
+    </div>
+    <div class="top-controls">
+      <select id="shopSelector" onchange="switchShop(this.value)"></select>
+      <select id="layoutSelector" onchange="setLayout(this.value)">
+        <option value="pc">PC Touch Mode</option>
+        <option value="mobile">Mobile Mode</option>
+      </select>
+      <select id="themeSelector" onchange="setTheme(this.value)">
+        <option value="midnight">Midnight Dark</option>
+        <option value="light">Clean Light</option>
+        <option value="purple">Royal Purple</option>
+      </select>
+      <select id="langSelector" onchange="setLang(this.value)">
+        <option value="en">EN</option>
+        <option value="si">සිංහල</option>
+      </select>
+      <button class="sm ghost" onclick="logout()" data-i18n="logout">Logout</button>
+    </div>
+  </header>
+
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebarNav"></aside>
+    <main class="main-content" id="mainContent"></main>
+  </div>
+
+  <nav class="mobile-bottom-nav" id="mobileNav"></nav>
+</div>
+
+<!-- MODAL -->
+<div id="modalBackdrop" class="modal-backdrop hidden" onclick="if(event.target===this)closeModal()">
+  <div class="modal" id="modalBox"></div>
+</div>
+
+<!-- PRINT AREA -->
+<div id="printArea" class="hidden"></div>
+
 <script>
-const DBKEY='nexora_shopmaster_v1';
-let db,activeShop='all',currentUser=null,cart=[],page='dashboard',saveTimer;
-const defaults=()=>({version:1,shops:[{id:'shop1',name:'Main Shop',address:'',phone:'',active:true}],users:[{id:'u1',username:'admin',salt:'',hash:'',role:'owner',shops:['*'],permissions:['*'],active:true}],products:[],customers:[],expenses:[],sales:[],pending:[],audit:[],settings:{theme:'dark',language:'en',shopName:'NEXORA SHOPMASTER POS',invoicePrefix:'INV',nextInvoice:1,footer:'Thank you! Come again.',currency:'LKR'}});
-function loadDB(){try{db=JSON.parse(localStorage.getItem(DBKEY))||defaults()}catch(e){db=defaults()}if(!db.shops)db=defaults();if(!db.users.some(u=>u.username==='admin'))db.users.push(defaults().users[0]);}
-function persist(){document.getElementById('saveState').textContent='● Saving…';clearTimeout(saveTimer);saveTimer=setTimeout(()=>{try{localStorage.setItem(DBKEY,JSON.stringify(db));document.getElementById('saveState').textContent='● Saved';}catch(e){document.getElementById('saveState').textContent='● Save Failed';toast('Storage error. Export a backup immediately.','bad')}},120)}
-function id(){return crypto.randomUUID?crypto.randomUUID():'id'+Date.now()+Math.random().toString(16).slice(2)}
-function money(n){return 'Rs. '+Number(n||0).toLocaleString('en-LK',{minimumFractionDigits:2,maximumFractionDigits:2})}
-function dateKey(d=new Date()){return d.toISOString().slice(0,10)}
-function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function toast(msg){let x=document.getElementById('toastHost');x.innerHTML='<div class="toast">'+esc(msg)+'</div>';setTimeout(()=>x.innerHTML='',2800)}
-async function digest(pass,salt){let data=new TextEncoder().encode(salt+pass);let h=await crypto.subtle.digest('SHA-256',data);return [...new Uint8Array(h)].map(x=>x.toString(16).padStart(2,'0')).join('')}
-async function ensureAdmin(){let u=db.users.find(x=>x.username==='admin');if(!u.hash){u.salt=id();u.hash=await digest('12345',u.salt);persist()}}
-async function login(){let name=document.getElementById('loginUser').value.trim(),pass=document.getElementById('loginPass').value;let u=db.users.find(x=>x.username===name&&x.active);if(!u){document.getElementById('loginError').textContent='Invalid username or password';return}if(!u.hash){await ensureAdmin();u=db.users.find(x=>x.username===name)}if(await digest(pass,u.salt)!==u.hash){document.getElementById('loginError').textContent='Invalid username or password';return}currentUser=u;document.getElementById('login').classList.add('hidden');document.getElementById('app').classList.remove('hidden');activeShop=u.role==='owner'?'all':(u.shops[0]||'shop1');refreshShopSelect();go('dashboard');if(pass==='12345'&&u.role==='owner')toast('Please change the default password in Settings.')}
-function logout(){currentUser=null;cart=[];document.getElementById('app').classList.add('hidden');document.getElementById('login').classList.remove('hidden');document.getElementById('loginPass').value=''}
-function isOwner(){return currentUser?.role==='owner'}
-function allowed(p){return isOwner()||currentUser?.permissions?.includes('*')||currentUser?.permissions?.includes(p)}
-function shopRows(rows){return rows.filter(r=>activeShop==='all'?true:r.shopId===activeShop)}
-function canShop(s){return isOwner()||currentUser.shops.includes('*')||currentUser.shops.includes(s)}
-function refreshShopSelect(){let el=document.getElementById('shopSwitch');let list=isOwner()?db.shops:db.shops.filter(s=>canShop(s.id));el.innerHTML=(isOwner()?'<option value="all">All Shops</option>':'')+list.map(s=>`<option value="${s.id}">${esc(s.name)}</option>`).join('');if(!isOwner())activeShop=list[0]?.id||'shop1';el.value=activeShop}
-function switchShop(v){if(v!=='all'&&!canShop(v))return;activeShop=v;render()}
-function toggleSidebar(){document.getElementById('sidebar').classList.toggle('open')}
-function toggleTheme(){db.settings.theme=db.settings.theme==='dark'?'light':db.settings.theme==='light'?'purple':'dark';applyTheme();persist()}
-function applyTheme(){document.body.className=db.settings.theme||'dark'}
-function go(p){page=p;document.querySelectorAll('.nav').forEach(b=>b.classList.toggle('active',b.dataset.page===p));document.getElementById('sidebar').classList.remove('open');render()}
-document.querySelectorAll('.nav').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
-function shopName(sid){return db.shops.find(s=>s.id===sid)?.name||'Unknown shop'}
-function render(){document.getElementById('topTitle').textContent=({dashboard:'Dashboard',billing:'POS Billing',products:'Products & Stock',customers:'Customers',expenses:'Expenses',sales:'Sales History',shops:'Shop Management',users:'Users & Access',reports:'Reports Center',backup:'Backup & Migration',settings:'Settings'})[page];refreshShopSelect();let v=document.getElementById('view');let map={dashboard:dashboard, billing:billing,products:products,customers:customers,expenses:expenses,sales:sales,shops:shops,users:users,reports:reports,backup:backup,settings:settings};v.innerHTML=map[page]();bindPage()}
-function dashboard(){let ss=shopRows(db.sales),today=ss.filter(s=>s.date===dateKey()),exp=shopRows(db.expenses).filter(e=>e.date===dateKey()).reduce((a,b)=>a+b.amount,0),salesTotal=today.reduce((a,b)=>a+b.total,0),profit=today.reduce((a,b)=>a+b.profit,0),stock=shopRows(db.products),low=stock.filter(p=>p.stock<=p.minStock).length,credit=ss.reduce((a,s)=>a+s.credit,0);let days=Array.from({length:7},(_,i)=>{let d=new Date();d.setDate(d.getDate()-6+i);let k=dateKey(d);return {k,total:ss.filter(s=>s.date===k).reduce((a,b)=>a+b.total,0)}}),max=Math.max(1,...days.map(d=>d.total));return `<div class="pagehead"><div><h1>Business Overview</h1><p>Welcome, ${esc(currentUser.username)} · ${activeShop==='all'?'All shops':esc(shopName(activeShop))}</p></div><button onclick="go('billing')">＋ New Sale</button></div><div class="grid">
-${statCard('Today’s Sales',money(salesTotal),'↗')}${statCard('Today’s Profit',money(profit-exp),'◈')}${statCard('Bills Today',today.length,'▤')}${statCard('Low Stock',low,'⚠')}
-${statCard('Products',stock.length,'▣')}${statCard('Outstanding Credit',money(ss.reduce((a,s)=>a+s.credit,0)),'◷')}${statCard('Expenses Today',money(exp),'↘')}${statCard('Active Shops',db.shops.filter(s=>s.active).length,'⌂')}</div>
-<div class="twocol"><div class="card"><h3>Sales — Last 7 Days</h3><div class="chart">${days.map(d=>`<div class="barcol"><div class="bar" style="height:${Math.max(2,d.total/max*100)}%"></div><small>${d.k.slice(5)}</small></div>`).join('')}</div></div><div class="card"><h3>Quick Actions</h3><div class="toolbar"><button onclick="go('billing')">New Bill</button><button class="secondary" onclick="openProduct()">Add Product</button><button class="secondary" onclick="go('reports')">Reports</button><button class="secondary" onclick="go('backup')">Backup Data</button></div><p class="muted" style="margin-top:20px">Recent sales: ${today.length} · Stock alerts: ${low}</p></div></div>
-<div class="card" style="margin-top:15px"><h3>Recent Transactions</h3>${salesTable(ss.slice().reverse().slice(0,8))}</div>`}
-function statCard(t,n,ico){return `<div class="card"><div class="muted">${ico} ${t}</div><div class="stat">${n}</div><div class="statlabel">Updated from saved records</div></div>`}
-function billing(){if(!allowed('billing'))return denied();return `<div class="pagehead"><div><h1>Point of Sale</h1><p>Search products and add them to the current bill.</p></div><span class="pill">${esc(shopName(activeShop==='all'?db.shops[0].id:activeShop))}</span></div><div class="poslayout"><div class="card"><div class="toolbar"><input id="posSearch" placeholder="Search name, SKU or barcode…" style="flex:1;max-width:none"><button class="secondary" onclick="scanHint()">▣ Scan</button></div><div id="posResults" class="productresults">${productTiles('')}</div></div><div class="card"><h3>Current Bill</h3><label>Customer</label><select id="billCustomer"><option value="">Walk-in customer</option>${shopRows(db.customers).map(c=>`<option value="${c.id}">${esc(c.name)} · ${esc(c.phone)}</option>`).join('')}</select><div id="cartLines">${cartHTML()}</div><label>Bill discount (Rs.)</label><input id="billDiscount" type="number" min="0" value="0" oninput="updateCartTotals()"><div id="cartTotals">${cartTotals()}</div><div class="fieldrow"><div><label>Payment method</label><select id="payMethod"><option>Cash</option><option>Card</option><option>Credit</option><option>Mixed</option></select></div><div><label>Paid amount (Rs.)</label><input id="paidAmount" type="number" min="0" step=".01" placeholder="Amount paid"></div></div><button class="good" style="width:100%;margin-top:14px" onclick="completeSale()">Complete Sale</button><button class="secondary" style="width:100%;margin-top:7px" onclick="savePending()">Save Pending Bill</button></div></div>`}
-function productTiles(q){let arr=shopRows(db.products).filter(p=>p.active!==false&&[p.name,p.sku,p.barcode].some(x=>(x||'').toLowerCase().includes(q.toLowerCase())));return arr.slice(0,60).map(p=>`<button class="producttile" onclick="addCart('${p.id}')"><strong>${esc(p.name)}</strong><small>${esc(p.sku||'No SKU')} · Stock ${p.stock}</small><div style="margin-top:8px;font-weight:800;color:var(--accent)">${money(p.price)}</div></button>`).join('')||'<div class="empty">No matching products</div>'}
-function cartHTML(){return cart.map((x,i)=>`<div class="cartline"><div><b>${esc(x.name)}</b><div class="muted">${money(x.price)}</div></div><input type="number" min="1" value="${x.qty}" onchange="cartQty(${i},this.value)"><b>${money(x.qty*x.price)}</b><button class="small danger" onclick="removeCart(${i})">×</button></div>`).join('')||'<div class="empty">Cart is empty</div>'}
-function cartTotals(){let sub=cart.reduce((a,x)=>a+x.qty*x.price,0),disc=Math.max(0,Number(document.getElementById('billDiscount')?.value||0)),total=Math.max(0,sub-disc);return `<div class="totalrow"><span>Subtotal</span><b>${money(sub)}</b></div><div class="totalrow"><span>Discount</span><b>${money(disc)}</b></div><div class="totalrow grand"><span>Total</span><span>${money(total)}</span></div>`}
-function addCart(pid){let p=db.products.find(x=>x.id===pid);if(!p)return;let x=cart.find(x=>x.productId===pid);if(x)x.qty++;else cart.push({productId:p.id,name:p.name,price:p.price,cost:p.cost,qty:1});renderCart()}
-function cartQty(i,v){cart[i].qty=Math.max(1,Math.floor(Number(v)||1));renderCart()}function removeCart(i){cart.splice(i,1);renderCart()}function renderCart(){let a=document.getElementById('cartLines');if(a)a.innerHTML=cartHTML();updateCartTotals()}function updateCartTotals(){let a=document.getElementById('cartTotals');if(a)a.innerHTML=cartTotals()}
-function scanHint(){toast('Use a USB/Bluetooth keyboard-wedge scanner in the product search field, or type the barcode. Camera scanning depends on browser support.')}
-function completeSale(){if(!cart.length)return toast('Add products first');let sid=activeShop==='all'?db.shops[0].id:activeShop;for(let x of cart){let p=db.products.find(p=>p.id===x.productId&&p.shopId===sid);if(!p||p.stock<x.qty)return toast('Insufficient stock for '+x.name)}let sub=cart.reduce((a,x)=>a+x.qty*x.price,0),discount=Math.max(0,Number(document.getElementById('billDiscount').value||0)),total=Math.max(0,sub-discount),method=document.getElementById('payMethod').value,paid=Number(document.getElementById('paidAmount').value||0);if(method==='Credit')paid=0;if(method!=='Credit'&&paid===0)paid=total;if(paid>total)paid=total;let credit=Math.max(0,total-paid);let sale={id:id(),shopId:sid,invoice:db.settings.invoicePrefix+'-'+String(db.settings.nextInvoice++).padStart(5,'0'),date:dateKey(),time:new Date().toLocaleTimeString(),customerId:document.getElementById('billCustomer').value||null,items:cart.map(x=>({...x})),subtotal:sub,discount,total,paid,credit,method,cashier:currentUser.username,profit:cart.reduce((a,x)=>a+(x.price-x.cost)*x.qty,0)-discount};cart.forEach(x=>{let p=db.products.find(p=>p.id===x.productId);p.stock-=x.qty});db.sales.push(sale);db.audit.push({id:id(),shopId:sid,action:'SALE',detail:sale.invoice,user:currentUser.username,date:new Date().toISOString()});persist();cart=[];render();printInvoice(sale.id);toast('Sale completed: '+sale.invoice)}
-function savePending(){if(!cart.length)return toast('Cart is empty');db.pending.push({id:id(),shopId:activeShop==='all'?db.shops[0].id:activeShop,items:cart,created:new Date().toISOString()});persist();cart=[];render();toast('Pending bill saved')}
-function products(){if(!allowed('products'))return denied();let arr=shopRows(db.products);return `<div class="pagehead"><div><h1>Products & Stock</h1><p>Manage catalogue, pricing and inventory.</p></div><button onclick="openProduct()">＋ Add Product</button></div><div class="card"><div class="toolbar"><input id="productSearch" placeholder="Search products…" oninput="filterTable('productSearch','productTable')" ><button class="secondary" onclick="exportProducts()">Export CSV</button></div><div class="tablewrap" style="margin-top:12px"><table id="productTable"><thead><tr><th>Product</th><th>SKU / Barcode</th><th>Cost</th><th>Price</th><th>Stock</th><th>Shop</th><th>Actions</th></tr></thead><tbody>${arr.map(p=>`<tr><td>${esc(p.name)}</td><td>${esc(p.sku||'—')} / ${esc(p.barcode||'—')}</td><td>${money(p.cost)}</td><td>${money(p.price)}</td><td><span class="${p.stock<=p.minStock?'negative':'positive'}">${p.stock}</span></td><td>${esc(shopName(p.shopId))}</td><td><button class="small secondary" onclick="openProduct('${p.id}')">Edit</button> <button class="small danger" onclick="deleteProduct('${p.id}')">Delete</button></td></tr>`).join('')}</tbody></table></div></div>`}
-function openProduct(pid){let p=db.products.find(x=>x.id===pid)||{};modal('Product',`<div class="fieldrow"><div><label>Name *</label><input id="fName" value="${esc(p.name||'')}"></div><div><label>Category</label><input id="fCategory" value="${esc(p.category||'')}"></div><div><label>SKU</label><input id="fSku" value="${esc(p.sku||'')}"></div><div><label>Barcode</label><input id="fBarcode" value="${esc(p.barcode||'')}"></div><div><label>Purchase price</label><input id="fCost" type="number" min="0" value="${p.cost||0}"></div><div><label>Selling price *</label><input id="fPrice" type="number" min="0" value="${p.price||0}"></div><div><label>Stock quantity</label><input id="fStock" type="number" min="0" value="${p.stock||0}"></div><div><label>Minimum stock</label><input id="fMin" type="number" min="0" value="${p.minStock||0}"></div></div>`,`Save Product`,`saveProduct('${pid||''}')`)}
-function saveProduct(pid){let name=document.getElementById('fName').value.trim(),price=Number(document.getElementById('fPrice').value);if(!name||price<0)return toast('Enter product name and valid price');let p=db.products.find(x=>x.id===pid);if(p)Object.assign(p,{name,category:val('fCategory'),sku:val('fSku'),barcode:val('fBarcode'),cost:Number(val('fCost')),price,stock:Number(val('fStock')),minStock:Number(val('fMin'))});else db.products.push({id:id(),shopId:activeShop==='all'?db.shops[0].id:activeShop,name,category:val('fCategory'),sku:val('fSku'),barcode:val('fBarcode'),cost:Number(val('fCost')),price,stock:Number(val('fStock')),minStock:Number(val('fMin')),active:true});persist();closeModal();render();toast('Product saved')}
-function deleteProduct(pid){if(!confirm('Move this product to recycle bin? Historical bills will remain.'))return;let p=db.products.find(x=>x.id===pid);p.active=false;p.deletedAt=new Date().toISOString();persist();render()}
-function customers(){if(!allowed('customers'))return denied();return `<div class="pagehead"><div><h1>Customers</h1><p>Customer directory and credit balances.</p></div><button onclick="openCustomer()">＋ Add Customer</button></div><div class="card"><div class="tablewrap"><table><thead><tr><th>Name</th><th>Phone</th><th>Address</th><th>Credit balance</th><th>Actions</th></tr></thead><tbody>${shopRows(db.customers).map(c=>`<tr><td>${esc(c.name)}</td><td>${esc(c.phone)}</td><td>${esc(c.address)}</td><td>${money(c.balance||0)}</td><td><button class="small secondary" onclick="openCustomer('${c.id}')">Edit</button></td></tr>`).join('')}</tbody></table></div></div>`}
-function openCustomer(cid){let c=db.customers.find(x=>x.id===cid)||{};modal('Customer',`<label>Name *</label><input id="cName" value="${esc(c.name||'')}"><div class="fieldrow"><div><label>Phone</label><input id="cPhone" value="${esc(c.phone||'')}"></div><div><label>Credit limit</label><input id="cLimit" type="number" value="${c.limit||0}"></div></div><label>Address</label><textarea id="cAddress">${esc(c.address||'')}</textarea>`,`Save Customer`,`saveCustomer('${cid||''}')`)}
-function saveCustomer(cid){let name=val('cName').trim();if(!name)return toast('Customer name required');let c=db.customers.find(x=>x.id===cid);if(c)Object.assign(c,{name,phone:val('cPhone'),limit:Number(val('cLimit')),address:val('cAddress')});else db.customers.push({id:id(),shopId:activeShop==='all'?db.shops[0].id:activeShop,name,phone:val('cPhone'),limit:Number(val('cLimit')),address:val('cAddress'),balance:0});persist();closeModal();render()}
-function expenses(){if(!allowed('expenses'))return denied();return `<div class="pagehead"><div><h1>Expenses</h1><p>Track operating costs by shop.</p></div><button onclick="openExpense()">＋ Add Expense</button></div><div class="card"><div class="tablewrap"><table><thead><tr><th>Date</th><th>Category</th><th>Description</th><th>Amount</th><th>Shop</th></tr></thead><tbody>${shopRows(db.expenses).slice().reverse().map(e=>`<tr><td>${e.date}</td><td>${esc(e.category)}</td><td>${esc(e.description)}</td><td>${money(e.amount)}</td><td>${esc(shopName(e.shopId))}</td></tr>`).join('')}</tbody></table></div></div>`}
-function openExpense(){modal('Add Expense',`<div class="fieldrow"><div><label>Date</label><input id="eDate" type="date" value="${dateKey()}"></div><div><label>Category</label><input id="eCat" value="General"></div></div><label>Description</label><input id="eDesc"><label>Amount (Rs.)</label><input id="eAmount" type="number" min="0" step=".01">`,`Save Expense`,`saveExpense()`)}
-function saveExpense(){let amount=Number(val('eAmount'));if(amount<=0)return toast('Enter valid amount');db.expenses.push({id:id(),shopId:activeShop==='all'?db.shops[0].id:activeShop,date:val('eDate'),category:val('eCat'),description:val('eDesc'),amount});persist();closeModal();render()}
-function sales(){return `<div class="pagehead"><div><h1>Sales History</h1><p>Invoices and completed transactions.</p></div><button class="secondary" onclick="go('reports')">Reports</button></div><div class="card">${salesTable(shopRows(db.sales).slice().reverse())}</div>`}
-function salesTable(arr){return `<div class="tablewrap"><table><thead><tr><th>Invoice</th><th>Date</th><th>Shop</th><th>Cashier</th><th>Payment</th><th>Total</th><th>Credit</th><th>Action</th></tr></thead><tbody>${arr.map(s=>`<tr><td><b>${esc(s.invoice)}</b></td><td>${s.date}</td><td>${esc(shopName(s.shopId))}</td><td>${esc(s.cashier)}</td><td>${esc(s.method)}</td><td>${money(s.total)}</td><td>${money(s.credit)}</td><td><button class="small secondary" onclick="printInvoice('${s.id}')">Print</button></td></tr>`).join('')||'<tr><td colspan="8" class="empty">No sales yet</td></tr>'}</tbody></table></div>`}
-function shops(){if(!isOwner())return denied();return `<div class="pagehead"><div><h1>Shop Management</h1><p>Manage all branches from one owner account.</p></div><button onclick="openShop()">＋ Add Shop</button></div><div class="grid">${db.shops.map(s=>`<div class="card"><h3>⌂ ${esc(s.name)}</h3><p class="muted">${esc(s.address||'No address')}<br>${esc(s.phone||'')}</p><span class="pill">${s.active?'Active':'Disabled'}</span><div class="toolbar" style="margin-top:14px"><button class="small secondary" onclick="openShop('${s.id}')">Edit</button><button class="small secondary" onclick="switchShop('${s.id}');go('dashboard')">Open</button></div></div>`).join('')}</div>`}
-function openShop(sid){let s=db.shops.find(x=>x.id===sid)||{};modal('Shop details',`<label>Shop name *</label><input id="sName" value="${esc(s.name||'')}"><label>Address</label><input id="sAddress" value="${esc(s.address||'')}"><label>Phone</label><input id="sPhone" value="${esc(s.phone||'')}">`,`Save Shop`,`saveShop('${sid||''}')`)}
-function saveShop(sid){let name=val('sName').trim();if(!name)return toast('Shop name required');let s=db.shops.find(x=>x.id===sid);if(s)Object.assign(s,{name,address:val('sAddress'),phone:val('sPhone')});else db.shops.push({id:id(),name,address:val('sAddress'),phone:val('sPhone'),active:true});persist();closeModal();render()}
-function users(){if(!isOwner())return denied();return `<div class="pagehead"><div><h1>Users & Access</h1><p>Assign cashiers to specific shops.</p></div><button onclick="openUser()">＋ Add Cashier</button></div><div class="card"><div class="tablewrap"><table><thead><tr><th>Username</th><th>Role</th><th>Assigned shops</th><th>Status</th><th>Action</th></tr></thead><tbody>${db.users.map(u=>`<tr><td>${esc(u.username)}</td><td>${u.role}</td><td>${u.shops.includes('*')?'All':u.shops.map(shopName).join(', ')}</td><td>${u.active?'Active':'Disabled'}</td><td>${u.role==='owner'?'—':`<button class="small secondary" onclick="openUser('${u.id}')">Edit</button>`}</td></tr>`).join('')}</tbody></table></div></div>`}
-const PERMS=['billing','products','customers','expenses','reports','profit','backup','settings'];
-function openUser(uid){let u=db.users.find(x=>x.id===uid)||{};modal('Cashier account',`<label>Username</label><input id="uName" value="${esc(u.username||'')}"><label>${uid?'New password (leave blank to keep)':'Password'}</label><input id="uPass" type="password"><label>Assigned shop</label><select id="uShop">${db.shops.map(s=>`<option value="${s.id}" ${u.shops?.includes(s.id)?'selected':''}>${esc(s.name)}</option>`).join('')}</select><label>Permissions</label><div class="fieldrow">${PERMS.map(p=>`<label style="color:var(--text)"><input style="width:auto" type="checkbox" class="perm" value="${p}" ${u.permissions?.includes(p)?'checked':''}> ${p}</label>`).join('')}</div>`,`Save User`,`saveUser('${uid||''}')`)}
-async function saveUser(uid){let username=val('uName').trim(),pass=val('uPass');if(!username)return toast('Username required');if(db.users.some(u=>u.username===username&&u.id!==uid))return toast('Username already exists');let u=db.users.find(x=>x.id===uid);if(!u){if(!pass)return toast('Password required');u={id:id(),role:'cashier',active:true};db.users.push(u)}u.username=username;u.shops=[val('uShop')];u.permissions=[...document.querySelectorAll('.perm:checked')].map(x=>x.value);if(pass){u.salt=id();u.hash=await digest(pass,u.salt)}persist();closeModal();render()}
-function reports(){if(!allowed('reports'))return denied();let arr=shopRows(db.sales),total=arr.reduce((a,s)=>a+s.total,0),profit=arr.reduce((a,s)=>a+s.profit,0),expensesTotal=shopRows(db.expenses).reduce((a,e)=>a+e.amount,0);return `<div class="pagehead"><div><h1>Reports Center</h1><p>Generate printable daily, monthly and custom reports.</p></div><button onclick="printReport('month')">Save Monthly PDF</button></div><div class="grid">${statCard('Total Sales',money(total),'↗')}${statCard('Gross Profit',money(profit),'◈')}${statCard('Expenses',money(expensesTotal),'↘')}${statCard('Net Profit',money(profit-expensesTotal),'✓')}</div><div class="card" style="margin-top:15px"><h3>Report Generator</h3><div class="fieldrow"><div><label>Report type</label><select id="reportType"><option value="day">Daily</option><option value="month">Monthly</option><option value="custom">Custom date range</option></select></div><div><label>Date</label><input id="reportDate" type="date" value="${dateKey()}"></div><div><label>From</label><input id="reportFrom" type="date" value="${dateKey()}"></div><div><label>To</label><input id="reportTo" type="date" value="${dateKey()}"></div></div><div class="toolbar" style="margin-top:14px"><button onclick="printReport()">Generate / Save PDF</button><button class="secondary" onclick="exportReportCSV()">Export CSV</button></div><p class="muted">The browser print dialog can save the report as PDF.</p></div><div class="card" style="margin-top:15px"><h3>Transactions</h3>${salesTable(arr.slice().reverse().slice(0,20))}</div>`}
-function printReport(force){let type=force||val('reportType')||'day',d=val('reportDate')||dateKey(),from=val('reportFrom'),to=val('reportTo');let ss=shopRows(db.sales).filter(s=>type==='day'?s.date===d:type==='month'?s.date.startsWith(d.slice(0,7)):s.date>=from&&s.date<=to),ee=shopRows(db.expenses).filter(e=>type==='day'?e.date===d:type==='month'?e.date.startsWith(d.slice(0,7)):e.date>=from&&e.date<=to),sum=ss.reduce((a,s)=>a+s.total,0),pr=ss.reduce((a,s)=>a+s.profit,0),ex=ee.reduce((a,e)=>a+e.amount,0);let html=`<h1>NEXORA SHOPMASTER POS</h1><h2>${type.toUpperCase()} BUSINESS REPORT</h2><p>${type==='day'?d:type==='month'?d.slice(0,7):from+' to '+to}</p><h3>Sales: ${money(sum)} | Bills: ${ss.length}</h3><p>Cash: ${money(ss.filter(s=>s.method==='Cash').reduce((a,s)=>a+s.paid,0))} · Card: ${money(ss.filter(s=>s.method==='Card').reduce((a,s)=>a+s.paid,0))} · Credit: ${money(ss.reduce((a,s)=>a+s.credit,0))}</p><p>Gross profit: ${money(pr)} · Expenses: ${money(ex)} · Net profit: ${money(pr-ex)}</p><h3>Sales details</h3><table><tr><th>Invoice</th><th>Date</th><th>Shop</th><th>Total</th><th>Cashier</th></tr>${ss.map(s=>`<tr><td>${esc(s.invoice)}</td><td>${s.date}</td><td>${esc(shopName(s.shopId))}</td><td>${money(s.total)}</td><td>${esc(s.cashier)}</td></tr>`).join('')}</table><p>${esc(db.settings.footer)}</p>`;printWindow(html)}
-function printInvoice(sid){let s=db.sales.find(x=>x.id===sid);if(!s)return;let sh=db.shops.find(x=>x.id===s.shopId);printWindow(`<h2>${esc(sh?.name||'Shop')}</h2><p>${esc(sh?.address||'')} ${esc(sh?.phone||'')}</p><h3>INVOICE ${esc(s.invoice)}</h3><p>${s.date} ${s.time} · Cashier: ${esc(s.cashier)}</p><table><tr><th>Item</th><th>Qty</th><th>Price</th><th>Total</th></tr>${s.items.map(x=>`<tr><td>${esc(x.name)}</td><td>${x.qty}</td><td>${money(x.price)}</td><td>${money(x.qty*x.price)}</td></tr>`).join('')}</table><h3>Total: ${money(s.total)}</h3><p>Paid: ${money(s.paid)} · Credit: ${money(s.credit)}</p><p>${esc(db.settings.footer)}</p>`)}
-function printWindow(body){let w=window.open('','_blank');if(!w)return toast('Allow pop-ups to print');w.document.write(`<html><head><title>Print</title><style>body{font:14px Arial;padding:25px;color:#111}table{border-collapse:collapse;width:100%}td,th{border:1px solid #bbb;padding:7px;text-align:left}h1,h2,h3{margin:8px 0}</style></head><body>${body}<script>window.onload=()=>window.print()<\/script></body></html>`);w.document.close()}
-function backup(){if(!allowed('backup'))return denied();return `<div class="pagehead"><div><h1>Backup & Migration</h1><p>Move your business records safely between mobile and PC.</p></div><button onclick="exportBackup()">↓ Export Backup</button></div><div class="grid">${statCard('Shops',db.shops.length,'⌂')}${statCard('Products',db.products.length,'▤')}${statCard('Sales',db.sales.length,'▧')}${statCard('Customers',db.customers.length,'♙')}</div><div class="twocol"><div class="card"><h3>Portable Data Package</h3><p class="muted">Export a complete JSON package, copy it to USB/Drive/phone, then import it on another device.</p><button onclick="exportBackup()">Export complete data</button><label style="margin-top:18px">Import backup file</label><input type="file" id="backupFile" accept=".json,application/json"><button class="secondary" style="margin-top:10px" onclick="importBackup()">Verify & Restore Backup</button></div><div class="card"><h3>Data Folder Connection</h3><p class="muted">Where supported, select a folder for backup exports. Browser databases themselves remain in browser storage; use the portable backup to move between devices.</p><button class="secondary" onclick="chooseFolder()">Connect / Choose Folder</button><p id="folderStatus" class="muted">No folder connected in this session.</p><button class="secondary" onclick="integrityCheck()">Run Data Integrity Check</button></div></div><div class="card" style="margin-top:15px"><h3>Migration steps</h3><ol><li>Export complete data on the source device.</li><li>Copy the JSON backup file to the destination device.</li><li>Open this app and choose the backup file.</li><li>Verify and restore. Keep the original backup safely.</li></ol></div>`}
-function exportBackup(){let pack={app:'NEXORA SHOPMASTER POS',version:1,exportedAt:new Date().toISOString(),data:db};let blob=new Blob([JSON.stringify(pack,null,2)],{type:'application/json'});download(blob,'NEXORA_SHOPMASTER_BACKUP_'+dateKey()+'.json');toast('Backup exported')}
-function download(blob,name){let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
-function importBackup(){let f=document.getElementById('backupFile').files[0];if(!f)return toast('Select a backup file');let r=new FileReader();r.onload=()=>{try{let p=JSON.parse(r.result),x=p.data;if(p.app!=='NEXORA SHOPMASTER POS'||!x||!Array.isArray(x.shops)||!Array.isArray(x.sales)||!Array.isArray(x.products))throw Error('Invalid backup format');if(!confirm(`Restore backup exported ${p.exportedAt||'unknown'} with ${x.shops.length} shops? Current data will be replaced. Export current data first.`))return;db=x;persist();logout();loadDB();toast('Backup restored. Login again.')}catch(e){toast('Backup verification failed: '+e.message)}};r.readAsText(f)}
-async function chooseFolder(){if(!window.showDirectoryPicker){toast('Folder access is not supported here. Use Export Backup / Import Backup.');return}try{let h=await showDirectoryPicker({mode:'readwrite'});let f=await h.getFileHandle('NEXORA_SHOPMASTER_BACKUP.json',{create:true}),w=await f.createWritable();await w.write(JSON.stringify({app:'NEXORA SHOPMASTER POS',version:1,exportedAt:new Date().toISOString(),data:db},null,2));await w.close();document.getElementById('folderStatus').textContent='Backup written to selected folder.';toast('Folder backup saved')}catch(e){toast('Folder access cancelled or unavailable')}}
-function integrityCheck(){let issues=[];let ids=new Set();for(let p of db.products){if(ids.has(p.id))issues.push('Duplicate product ID '+p.id);ids.add(p.id);if(!db.shops.some(s=>s.id===p.shopId))issues.push('Product with unknown shop: '+p.name)}for(let s of db.sales){if(!db.shops.some(x=>x.id===s.shopId))issues.push('Sale with unknown shop: '+s.invoice);if(!Array.isArray(s.items))issues.push('Invalid sale items: '+s.invoice)}alert(issues.length?'Integrity issues found:\\n'+issues.join('\\n'):'Data integrity check passed.');}
-function settings(){if(!allowed('settings')&&!isOwner())return denied();return `<div class="pagehead"><div><h1>Settings</h1><p>Application preferences and security.</p></div></div><div class="twocol"><div class="card"><h3>Appearance & Invoice</h3><label>Theme</label><select id="setTheme"><option value="dark">Midnight Dark</option><option value="light">Clean Light</option><option value="purple">Royal Purple</option></select><label>Invoice prefix</label><input id="setPrefix" value="${esc(db.settings.invoicePrefix)}"><label>Invoice footer</label><input id="setFooter" value="${esc(db.settings.footer)}"><button style="margin-top:14px" onclick="saveSettings()">Save Settings</button></div><div class="card"><h3>Change Admin Password</h3><label>Current password</label><input id="oldPass" type="password"><label>New password</label><input id="newPass" type="password"><label>Confirm password</label><input id="confirmPass" type="password"><button style="margin-top:14px" onclick="changePassword()">Update Password</button><p class="muted">Password is stored as a salted SHA-256 hash in this local app. This is suitable for basic local access control, not a substitute for server-side security.</p></div></div>`}
-function saveSettings(){db.settings.theme=val('setTheme');db.settings.invoicePrefix=val('setPrefix')||'INV';db.settings.footer=val('setFooter');persist();applyTheme();toast('Settings saved')}
-async function changePassword(){let old=val('oldPass'),nw=val('newPass');if(!nw||nw.length<6)return toast('Use at least 6 characters');if(nw!==val('confirmPass'))return toast('Passwords do not match');let u=currentUser;if(await digest(old,u.salt)!==u.hash)return toast('Current password incorrect');u.salt=id();u.hash=await digest(nw,u.salt);persist();toast('Password updated')}
-function denied(){return '<div class="card"><h2>Access restricted</h2><p class="muted">Your account does not have permission to access this section.</p></div>'}
-function modal(title,body,action,fn){document.getElementById('modalHost').innerHTML=`<div class="modalback" onclick="if(event.target===this)closeModal()"><div class="modal"><div class="modalhead"><h2>${title}</h2><button class="secondary" onclick="closeModal()">×</button></div>${body}<div class="actions"><button class="secondary" onclick="closeModal()">Cancel</button><button onclick="${fn}">${action}</button></div></div></div>`}
-function closeModal(){document.getElementById('modalHost').innerHTML=''}function val(id){return document.getElementById(id)?.value||''}
-function filterTable(input,table){let q=val(input).toLowerCase();document.querySelectorAll('#'+table+' tbody tr').forEach(r=>r.style.display=r.innerText.toLowerCase().includes(q)?'':'none')}
-function exportProducts(){let rows=[['Name','SKU','Barcode','Cost','Price','Stock','Shop'],...shopRows(db.products).map(p=>[p.name,p.sku,p.barcode,p.cost,p.price,p.stock,shopName(p.shopId)])];download(new Blob([rows.map(r=>r.map(x=>'"'+String(x??'').replace(/"/g,'""')+'"').join(',')).join('\n')],{type:'text/csv'}),'products.csv')}
-function exportReportCSV(){let rows=[['Invoice','Date','Shop','Total','Paid','Credit','Cashier'],...shopRows(db.sales).map(s=>[s.invoice,s.date,shopName(s.shopId),s.total,s.paid,s.credit,s.cashier])];download(new Blob([rows.map(r=>r.join(',')).join('\n')],{type:'text/csv'}),'sales_report.csv')}
-function bindPage(){if(page==='billing'){let inp=document.getElementById('posSearch');inp?.addEventListener('input',()=>document.getElementById('posResults').innerHTML=productTiles(inp.value));inp?.addEventListener('keydown',e=>{if(e.key==='Enter'){let p=shopRows(db.products).find(p=>p.barcode===inp.value||p.sku===inp.value);if(p){addCart(p.id);inp.value='';document.getElementById('posResults').innerHTML=productTiles('')}}})}if(page==='settings'){document.getElementById('setTheme').value=db.settings.theme||'dark'}}
-loadDB();applyTheme();ensureAdmin();
+/* ============================================================================
+   NEXORA SHOPMASTER POS — SINGLE-FILE OFFLINE-FIRST APPLICATION
+   Author: Nilupul Sandaruwan | Currency: LKR (Rs.) | Storage: IndexedDB + Crypto
+   ============================================================================ */
+
+const DB_NAME = "nexora_shopmaster_db_v1";
+const DB_VERSION = 1;
+const STORES = [
+  "shops", "users", "products", "recycle_products", "sales", "sale_items",
+  "pending_bills", "stock_movements", "stock_transfers", "customers",
+  "customer_payments", "suppliers", "expenses", "audit_logs", "reports_meta", "backups_meta"
+];
+
+const PERMISSIONS = [
+  "new_billing", "view_own_bills", "view_all_bills", "edit_bills", "void_bills",
+  "add_products", "edit_products", "delete_products", "add_stock", "view_stock",
+  "customer_mgmt", "credit_sales", "view_reports", "view_profit", "expenses",
+  "print_bills", "backup_restore", "app_settings"
+];
+
+const I18N = {
+  en: {
+    username: "Username", password: "Password", loginBtn: "Sign In", logout: "Logout",
+    pos: "POS Billing", dashboard: "Dashboard", products: "Products", inventory: "Inventory & Transfers",
+    customers: "Customers", suppliers: "Suppliers", expenses: "Expenses", reports: "Reports & PDF",
+    shops: "Multi-Shop", users: "Users & RBAC", portability: "Backup & Migration", audit: "Audit Logs",
+    addProductShortcut: "+ Add Product", searchPlaceholder: "Search name, SKU, barcode, QR...",
+    checkout: "Complete Sale", holdBill: "Hold Bill", clearCart: "Clear", subtotal: "Subtotal",
+    itemDisc: "Item Disc", billDisc: "Bill Disc", tax: "Tax %", grandTotal: "Grand Total",
+    paidAmount: "Paid Amount", balance: "Balance / Change", paymentMethod: "Payment Method"
+  },
+  si: {
+    username: "පරිශීලක නාමය", password: "මුරපදය", loginBtn: "ඇතුළු වන්න", logout: "පිටවන්න",
+    pos: "POS බිල්පත්", dashboard: "උපකරණ පුවරුව", products: "භාණ්ඩ", inventory: "තොග සහ මාරු කිරීම්",
+    customers: "පාරිභෝගිකයින්", suppliers: "සැපයුම්කරුවන්", expenses: "වියදම්", reports: "වාර්තා & PDF",
+    shops: "කඩ සමූහය", users: "පරිශීලකයින්", portability: "උපස්ථ සහ මාරු", audit: "විගණන ලොග්",
+    addProductShortcut: "+ භාණ්ඩයක් එක් කරන්න", searchPlaceholder: "නම, SKU, Barcode, QR සොයන්න...",
+    checkout: "බිල සම්පූර්ණ කරන්න", holdBill: "තාවකාලිකව තබන්න", clearCart: "හිස් කරන්න", subtotal: "උප එකතුව",
+    itemDisc: "භාණ්ඩ වට්ටම්", billDisc: "බිල් වට්ටම්", tax: "බදු %", grandTotal: "මුළු මුදල",
+    paidAmount: "ගෙවූ මුදල", balance: "ඉතිරිය / ශේෂය", paymentMethod: "ගෙවීම් ක්‍රමය"
+  }
+};
+
+const STATE = {
+  db: null,
+  user: null,
+  activeTab: "pos", // Default main page = Billing!
+  activeShopId: "ALL",
+  theme: localStorage.getItem("nexora_theme") || "midnight",
+  lang: localStorage.getItem("nexora_lang") || "en",
+  layout: localStorage.getItem("nexora_layout") || "pc",
+  cache: {},
+  cart: [],
+  cartCustomerId: "",
+  billDiscount: 0,
+  taxRate: 0,
+  payMethod: "CASH",
+  paidAmount: 0,
+  mixedCash: 0,
+  mixedCard: 0,
+  mixedCredit: 0,
+  editingPendingId: null,
+  posSearch: "",
+  posCategory: "ALL",
+  scannerStream: null,
+  scannerTimer: null,
+  isCompletingSale: false,
+  importedBundles: JSON.parse(localStorage.getItem("nexora_imported_bundles") || "[]")
+};
+
+/* ---------------- UTILITIES ---------------- */
+const uid = (p = "id") => `${p}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 7)}`;
+const fmtLKR = (n) => "Rs. " + Number(n || 0).toLocaleString("en-LK", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const todayStr = () => new Date().toISOString().slice(0, 10);
+const monthStr = () => new Date().toISOString().slice(0, 7);
+const escapeHtml = (s) => String(s ?? "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
+
+function setSaveStatus(status) {
+  const el = document.getElementById("saveStatus");
+  if (!el) return;
+  el.className = "badge " + (status === "Saved" ? "ok" : status === "Saving" ? "warn" : "bad");
+  el.textContent = status;
+}
+
+function toast(msg, type = "ok") {
+  const wrap = document.getElementById("toastWrap");
+  const d = document.createElement("div");
+  d.className = `toast ${type}`;
+  d.textContent = msg;
+  wrap.appendChild(d);
+  setTimeout(() => d.remove(), 3400);
+}
+
+function t(key) {
+  return (I18N[STATE.lang] && I18N[STATE.lang][key]) || I18N.en[key] || key;
+}
+
+async function sha256Hex(str) {
+  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
+  return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, "0")).join("");
+}
+
+async function hashPassword(password, salt) {
+  const keyMat = await crypto.subtle.importKey("raw", new TextEncoder().encode(password), "PBKDF2", false, ["deriveBits"]);
+  const bits = await crypto.subtle.deriveBits({ name: "PBKDF2", salt: new TextEncoder().encode(salt), iterations: 120000, hash: "SHA-256" }, keyMat, 256);
+  return [...new Uint8Array(bits)].map(b => b.toString(16).padStart(2, "0")).join("");
+}
+
+/* ---------------- INDEXEDDB ---------------- */
+function openDB() {
+  return new Promise((resolve, reject) => {
+    const req = indexedDB.open(DB_NAME, DB_VERSION);
+    req.onupgradeneeded = (e) => {
+      const db = e.target.result;
+      STORES.forEach(name => {
+        if (!db.objectStoreNames.contains(name)) {
+          db.createObjectStore(name, { keyPath: "id" });
+        }
+      });
+    };
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error);
+  });
+}
+
+function dbGetAll(store) {
+  return new Promise((resolve, reject) => {
+    const tx = STATE.db.transaction(store, "readonly");
+    const req = tx.objectStore(store).getAll();
+    req.onsuccess = () => resolve(req.result || []);
+    req.onerror = () => reject(req.error);
+  });
+}
+
+function dbPut(store, obj) {
+  setSaveStatus("Saving");
+  return new Promise((resolve, reject) => {
+    const tx = STATE.db.transaction(store, "readwrite");
+    tx.objectStore(store).put(obj);
+    tx.oncomplete = () => { STATE.cache[store] = null; setSaveStatus("Saved"); resolve(obj); };
+    tx.onerror = () => { setSaveStatus("Save Failed"); reject(tx.error); };
+  });
+}
+
+function dbDelete(store, id) {
+  setSaveStatus("Saving");
+  return new Promise((resolve, reject) => {
+    const tx = STATE.db.transaction(store, "readwrite");
+    tx.objectStore(store).delete(id);
+    tx.oncomplete = () => { STATE.cache[store] = null; setSaveStatus("Saved"); resolve(true); };
+    tx.onerror = () => { setSaveStatus("Save Failed"); reject(tx.error); };
+  });
+}
+
+async function getAll(store) {
+  if (STATE.cache[store]) return STATE.cache[store];
+  const rows = await dbGetAll(store);
+  STATE.cache[store] = rows;
+  return rows;
+}
+
+async function writeAudit(action, details, shopId = null) {
+  const entry = {
+    id: uid("aud"),
+    timestamp: new Date().toISOString(),
+    userId: STATE.user?.id || "system",
+    username: STATE.user?.username || "system",
+    role: STATE.user?.role || "system",
+    shopId: shopId || (STATE.activeShopId === "ALL" ? null : STATE.activeShopId),
+    action,
+    details
+  };
+  await dbPut("audit_logs", entry);
+}
+
+/* ---------------- SEEDING ---------------- */
+async function seedInitialData() {
+  const users = await getAll("users");
+  if (!users.length) {
+    const salt = uid("salt");
+    const hash = await hashPassword("12345", salt);
+    await dbPut("users", {
+      id: "usr_admin",
+      username: "admin",
+      name: "Owner Admin",
+      role: "OWNER",
+      salt,
+      passwordHash: hash,
+      mustChangePassword: true,
+      active: true,
+      assignedShops: ["*"],
+      permissions: Object.fromEntries(PERMISSIONS.map(p => [p, true]))
+    });
+  }
+  const shops = await getAll("shops");
+  if (!shops.length) {
+    await dbPut("shops", {
+      id: "shop_01",
+      code: "SHOP_01",
+      name: "Nexora Main Branch",
+      address: "Colombo / Sri Lanka",
+      phone1: "011-2000001",
+      phone2: "",
+      greeting: "Welcome to Nexora ShopMaster",
+      footer: "Thank you for your business!",
+      prefix: "NX1-",
+      seq: 1,
+      receiptSize: "80mm",
+      cashBalance: 0,
+      active: true
+    });
+  }
+  const products = await getAll("products");
+  if (!products.length) {
+    const samples = [
+      { name: "Atlas Exercise Book 120p", category: "Stationery", sku: "BK-120", barcode: "4790001001", purchasePrice: 140, sellingPrice: 190, stock: 45, minStock: 10 },
+      { name: "Gel Pen Blue", category: "Stationery", sku: "PN-BLU", barcode: "4790001002", purchasePrice: 45, sellingPrice: 70, stock: 120, minStock: 25 },
+      { name: "Mineral Water 500ml", category: "Beverages", sku: "WT-500", barcode: "4790001003", purchasePrice: 50, sellingPrice: 80, stock: 8, minStock: 15 },
+      { name: "USB-C Fast Cable", category: "Accessories", sku: "CB-USBC", barcode: "4790001004", purchasePrice: 550, sellingPrice: 950, stock: 18, minStock: 5 }
+    ];
+    for (const s of samples) {
+      await dbPut("products", { id: uid("prd"), shopId: "shop_01", supplierId: "", qrCode: `QR:${s.barcode}`, image: "", ...s });
+    }
+  }
+}
+
+/* ---------------- RBAC & SHOP ISOLATION ---------------- */
+function hasPerm(perm) {
+  if (!STATE.user) return false;
+  if (STATE.user.role === "OWNER") return true;
+  return Boolean(STATE.user.permissions && STATE.user.permissions[perm]);
+}
+
+function allowedShops(allShops) {
+  if (!STATE.user) return [];
+  if (STATE.user.role === "OWNER") return allShops;
+  const assigned = STATE.user.assignedShops || [];
+  return allShops.filter(s => assigned.includes(s.id) && s.active !== false);
+}
+
+function scopedShopFilter(records) {
+  const shops = STATE.cache.shops || [];
+  const allowed = allowedShops(shops).map(s => s.id);
+  if (STATE.user.role === "OWNER") {
+    if (STATE.activeShopId === "ALL") return records;
+    return records.filter(r => r.shopId === STATE.activeShopId);
+  }
+  const active = allowed.includes(STATE.activeShopId) ? STATE.activeShopId : allowed[0];
+  return records.filter(r => r.shopId === active && allowed.includes(r.shopId));
+}
+
+function getEffectiveShopId() {
+  const shops = allowedShops(STATE.cache.shops || []);
+  if (STATE.user.role === "OWNER") {
+    return STATE.activeShopId === "ALL" ? (shops[0]?.id || "shop_01") : STATE.activeShopId;
+  }
+  return shops.some(s => s.id === STATE.activeShopId) ? STATE.activeShopId : (shops[0]?.id || "");
+}
+
+/* ---------------- THEME / LANG / LAYOUT ---------------- */
+function setTheme(theme) {
+  STATE.theme = theme;
+  localStorage.setItem("nexora_theme", theme);
+  document.documentElement.setAttribute("data-theme", theme);
+  ["loginTheme", "themeSelector"].forEach(id => { const el = document.getElementById(id); if (el) el.value = theme; });
+}
+
+function setLang(lang) {
+  STATE.lang = lang;
+  localStorage.setItem("nexora_lang", lang);
+  document.documentElement.lang = lang;
+  ["loginLang", "langSelector"].forEach(id => { const el = document.getElementById(id); if (el) el.value = lang; });
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    const k = el.getAttribute("data-i18n");
+    if (I18N[lang][k]) el.textContent = I18N[lang][k];
+  });
+  if (STATE.user) renderShell();
+}
+
+function setLayout(layout) {
+  STATE.layout = layout;
+  localStorage.setItem("nexora_layout", layout);
+  document.documentElement.setAttribute("data-layout", layout);
+  const el = document.getElementById("layoutSelector");
+  if (el) el.value = layout;
+}
+
+/* ---------------- AUTH ---------------- */
+async function handleLogin(e) {
+  e.preventDefault();
+  const username = document.getElementById("loginUser").value.trim().toLowerCase();
+  const password = document.getElementById("loginPass").value;
+  const users = await getAll("users");
+  const user = users.find(u => u.username.toLowerCase() === username);
+  if (!user || user.active === false) return toast("Invalid or disabled account", "err");
+  const hash = await hashPassword(password, user.salt);
+  if (hash !== user.passwordHash) return toast("Incorrect password", "err");
+
+  STATE.user = user;
+  await getAll("shops");
+  const shops = allowedShops(STATE.cache.shops || []);
+  STATE.activeShopId = user.role === "OWNER" ? (localStorage.getItem("nexora_shop") || "ALL") : (shops[0]?.id || "");
+  STATE.activeTab = "pos"; // Main page always opens Billing!
+
+  document.getElementById("loginView").classList.add("hidden");
+  document.getElementById("appShell").classList.remove("hidden");
+  await writeAudit("LOGIN", `Logged in as ${user.username}`);
+  renderShell();
+
+  if (user.mustChangePassword) {
+    openChangePasswordModal(true);
+  }
+}
+
+async function logout() {
+  if (STATE.user) await writeAudit("LOGOUT", `Logged out ${STATE.user.username}`);
+  stopScanner();
+  STATE.user = null;
+  document.getElementById("appShell").classList.add("hidden");
+  document.getElementById("loginView").classList.remove("hidden");
+}
+
+function openChangePasswordModal(forced = false) {
+  openModal(`
+    <h3>${forced ? "Security Alert: Change Initial Admin Password" : "Change Password"}</h3>
+    <p class="muted">Use at least 6 characters. Stored with PBKDF2 + random salt.</p>
+    <div style="margin-bottom:10px;"><label>New Password</label><input id="np1" type="password" minlength="6" /></div>
+    <div style="margin-bottom:14px;"><label>Confirm Password</label><input id="np2" type="password" minlength="6" /></div>
+    <div style="display:flex;gap:10px;justify-content:flex-end;">
+      ${forced ? "" : '<button class="ghost" onclick="closeModal()">Cancel</button>'}
+      <button class="primary" onclick="submitPasswordChange()">Save Password</button>
+    </div>
+  `);
+}
+
+async function submitPasswordChange() {
+  const p1 = document.getElementById("np1").value;
+  const p2 = document.getElementById("np2").value;
+  if (p1.length < 6 || p1 !== p2) return toast("Passwords must match (min 6 chars)", "err");
+  const salt = uid("salt");
+  const hash = await hashPassword(p1, salt);
+  STATE.user.salt = salt;
+  STATE.user.passwordHash = hash;
+  STATE.user.mustChangePassword = false;
+  await dbPut("users", STATE.user);
+  await writeAudit("PASSWORD_CHANGE", "Updated account password");
+  closeModal();
+  toast("Password updated securely", "ok");
+}
+
+/* ---------------- NAVIGATION & SHELL ---------------- */
+const NAV_ITEMS = [
+  { id: "pos", icon: "🧾", labelKey: "pos", perm: "new_billing" },
+  { id: "dashboard", icon: "📊", labelKey: "dashboard", perm: null },
+  { id: "products", icon: "📦", labelKey: "products", perm: "view_stock" },
+  { id: "inventory", icon: "🔄", labelKey: "inventory", perm: "view_stock" },
+  { id: "customers", icon: "👥", labelKey: "customers", perm: "customer_mgmt" },
+  { id: "suppliers", icon: "🚚", labelKey: "suppliers", perm: "view_stock" },
+  { id: "expenses", icon: "💸", labelKey: "expenses", perm: "expenses" },
+  { id: "reports", icon: "📑", labelKey: "reports", perm: "view_reports" },
+  { id: "shops", icon: "🏪", labelKey: "shops", ownerOnly: true },
+  { id: "users", icon: "🔐", labelKey: "users", ownerOnly: true },
+  { id: "portability", icon: "💾", labelKey: "portability", perm: "backup_restore" },
+  { id: "audit", icon: "🕵️", labelKey: "audit", ownerOnly: true }
+];
+
+async function renderShell() {
+  const shops = await getAll("shops");
+  const allowed = allowedShops(shops);
+  const sel = document.getElementById("shopSelector");
+  let opts = "";
+  if (STATE.user.role === "OWNER") {
+    opts += `<option value="ALL" ${STATE.activeShopId === "ALL" ? "selected" : ""}>All Shops (Consolidated)</option>`;
+  }
+  opts += allowed.map(s => `<option value="${s.id}" ${STATE.activeShopId === s.id ? "selected" : ""}>${escapeHtml(s.name)} (${s.code})</option>`).join("");
+  sel.innerHTML = opts;
+
+  document.getElementById("activeUserLabel").textContent = `${STATE.user.name} (${STATE.user.role})`;
+
+  const visibleNav = NAV_ITEMS.filter(n => {
+    if (n.ownerOnly && STATE.user.role !== "OWNER") return false;
+    if (n.perm && !hasPerm(n.perm)) return false;
+    return true;
+  });
+
+  document.getElementById("sidebarNav").innerHTML = visibleNav.map(n => `
+    <button class="nav-btn ${STATE.activeTab === n.id ? "active" : ""}" onclick="switchTab('${n.id}')">
+      <span>${n.icon}</span><span>${t(n.labelKey)}</span>
+    </button>
+  `).join("");
+
+  const mobilePriority = ["pos", "dashboard", "products", "reports", "portability"].map(id => visibleNav.find(n => n.id === id)).filter(Boolean);
+  document.getElementById("mobileNav").innerHTML = mobilePriority.map(n => `
+    <button class="${STATE.activeTab === n.id ? "primary" : "ghost"}" onclick="switchTab('${n.id}')">
+      <span>${n.icon}</span><span>${t(n.labelKey).split(" ")[0]}</span>
+    </button>
+  `).join("");
+
+  await renderActiveTab();
+}
+
+async function switchShop(shopId) {
+  STATE.activeShopId = shopId;
+  localStorage.setItem("nexora_shop", shopId);
+  STATE.cart = [];
+  await renderActiveTab();
+}
+
+async function switchTab(tab) {
+  stopScanner();
+  STATE.activeTab = tab;
+  await renderShell();
+}
+
+async function renderActiveTab() {
+  await Promise.all(STORES.map(s => getAll(s)));
+  const el = document.getElementById("mainContent");
+  switch (STATE.activeTab) {
+    case "pos": return renderPOS(el);
+    case "dashboard": return renderDashboard(el);
+    case "products": return renderProducts(el);
+    case "inventory": return renderInventory(el);
+    case "customers": return renderCustomers(el);
+    case "suppliers": return renderSuppliers(el);
+    case "expenses": return renderExpenses(el);
+    case "reports": return renderReports(el);
+    case "shops": return renderShops(el);
+    case "users": return renderUsers(el);
+    case "portability": return renderPortability(el);
+    case "audit": return renderAudit(el);
+  }
+}
+
+/* ---------------- 1. POS BILLING (MAIN DEFAULT PAGE) ---------------- */
+function getPosProducts() {
+  const shopId = getEffectiveShopId();
+  const q = STATE.posSearch.trim().toLowerCase();
+  return (STATE.cache.products || []).filter(p => {
+    if (p.shopId !== shopId) return false;
+    if (STATE.posCategory !== "ALL" && p.category !== STATE.posCategory) return false;
+    if (!q) return true;
+    return [p.name, p.sku, p.barcode, p.qrCode, p.category].some(v => String(v || "").toLowerCase().includes(q));
+  });
+}
+
+function renderPOS(container) {
+  const products = (STATE.cache.products || []).filter(p => p.shopId === getEffectiveShopId());
+  const categories = ["ALL", ...new Set(products.map(p => p.category).filter(Boolean))];
+  const filtered = getPosProducts();
+  const customers = scopedShopFilter(STATE.cache.customers || []);
+  const pending = scopedShopFilter(STATE.cache.pending_bills || []);
+  const calc = computeCartTotals();
+
+  container.innerHTML = `
+    <div class="section-head">
+      <div>
+        <h2 class="section-title">${t("pos")}</h2>
+        <span class="muted">Active Shop: ${escapeHtml((STATE.cache.shops.find(s => s.id === getEffectiveShopId()) || {}).name || "")}</span>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;">
+        ${hasPerm("add_products") ? `<button class="primary" onclick="openProductModal()">${t("addProductShortcut")}</button>` : ""}
+        <button onclick="openScannerModal('pos')">📷 Scan Barcode/QR</button>
+        <button onclick="openPendingBillsModal()">⏸ Pending (${pending.length})</button>
+        <button onclick="openSalesHistoryModal()">🧾 Bills</button>
+      </div>
+    </div>
+
+    <div class="pos-grid">
+      <div class="card">
+        <div class="pos-toolbar">
+          <input id="posSearchInput" placeholder="${t("searchPlaceholder")}" value="${escapeHtml(STATE.posSearch)}"
+            oninput="STATE.posSearch=this.value;renderPosCatalogOnly()" onkeydown="if(event.key==='Enter')addFirstMatchedProduct()" />
+          <select style="width:auto;min-width:130px;" onchange="STATE.posCategory=this.value;renderPOS(document.getElementById('mainContent'))">
+            ${categories.map(c => `<option value="${escapeHtml(c)}" ${STATE.posCategory===c?"selected":""}>${c}</option>`).join("")}
+          </select>
+        </div>
+        <div class="pos-products" id="posCatalog">${renderPosCatalogHtml(filtered)}</div>
+      </div>
+
+      <div class="card">
+        <div class="form-row">
+          <div>
+            <label>Customer</label>
+            <select id="cartCustomer" onchange="STATE.cartCustomerId=this.value">
+              <option value="">Walk-in Customer</option>
+              ${customers.map(c => `<option value="${c.id}" ${STATE.cartCustomerId===c.id?"selected":""}>${escapeHtml(c.name)} (Due: ${fmtLKR(c.outstanding)})</option>`).join("")}
+            </select>
+          </div>
+          <div>
+            <label>Cashier</label>
+            <input value="${escapeHtml(STATE.user.name)}" disabled />
+          </div>
+        </div>
+
+        <div class="cart-table-wrap">
+          <table>
+            <thead><tr><th>Item</th><th>Qty</th><th>Disc</th><th>Total</th><th></th></tr></thead>
+            <tbody>
+              ${STATE.cart.length ? STATE.cart.map((item, idx) => {
+                const lineRaw = item.price * item.qty;
+                const lineTot = Math.max(0, lineRaw - (item.disc || 0));
+                return `
+                  <tr>
+                    <td><strong>${escapeHtml(item.name)}</strong><br><span class="muted">${fmtLKR(item.price)} • Stock: ${item.maxStock}</span></td>
+                    <td>
+                      <div class="qty-box">
+                        <button class="qty-btn" onclick="updateCartQty(${idx}, -1)">-</button>
+                        <span class="mono">${item.qty}</span>
+                        <button class="qty-btn" onclick="updateCartQty(${idx}, 1)">+</button>
+                      </div>
+                    </td>
+                    <td><input type="number" min="0" style="width:76px;min-height:36px;padding:4px 8px;" value="${item.disc || 0}" onchange="STATE.cart[${idx}].disc=Math.max(0,Number(this.value)||0);renderPOS(document.getElementById('mainContent'))" /></td>
+                    <td class="mono"><strong>${fmtLKR(lineTot)}</strong></td>
+                    <td><button class="sm danger" onclick="STATE.cart.splice(${idx},1);renderPOS(document.getElementById('mainContent'))">✕</button></td>
+                  </tr>
+                `;
+              }).join("") : `<tr><td colspan="5" style="text-align:center;padding:24px;" class="muted">Tap a product or scan barcode to add items</td></tr>`}
+            </tbody>
+          </table>
+        </div>
+
+        <div class="totals-box">
+          <div class="form-row" style="margin:0;">
+            <div><label>${t("billDisc")} (Rs.)</label><input type="number" min="0" value="${STATE.billDiscount}" onchange="STATE.billDiscount=Math.max(0,Number(this.value)||0);renderPOS(document.getElementById('mainContent'))" /></div>
+            <div><label>${t("tax")}</label><input type="number" min="0" max="100" value="${STATE.taxRate}" onchange="STATE.taxRate=Math.max(0,Number(this.value)||0);renderPOS(document.getElementById('mainContent'))" /></div>
+          </div>
+          <div class="total-row"><span>${t("subtotal")}</span><span class="mono">${fmtLKR(calc.subtotal)}</span></div>
+          <div class="total-row"><span>Discounts + Tax</span><span class="mono">-${fmtLKR(calc.totalDisc)} / +${fmtLKR(calc.taxAmt)}</span></div>
+          <div class="total-row"><span>${t("grandTotal")}</span><span class="mono grand-total">${fmtLKR(calc.grandTotal)}</span></div>
+
+          <div class="form-row" style="margin:0;">
+            <div>
+              <label>${t("paymentMethod")}</label>
+              <select id="payMethodSel" onchange="STATE.payMethod=this.value;renderPOS(document.getElementById('mainContent'))">
+                <option value="CASH" ${STATE.payMethod==="CASH"?"selected":""}>Cash</option>
+                <option value="CARD" ${STATE.payMethod==="CARD"?"selected":""}>Card</option>
+                <option value="CREDIT" ${STATE.payMethod==="CREDIT"?"selected":""}>Credit</option>
+                <option value="MIXED" ${STATE.payMethod==="MIXED"?"selected":""}>Mixed Payment</option>
+              </select>
+            </div>
+            ${STATE.payMethod !== "MIXED" ? `
+              <div><label>${t("paidAmount")}</label><input id="paidAmtInput" type="number" min="0" value="${STATE.paidAmount}" oninput="STATE.paidAmount=Number(this.value)||0;updateChangeReadout(${calc.grandTotal})" /></div>
+            ` : `
+              <div><label>Cash / Card / Credit</label>
+                <div style="display:flex;gap:4px;">
+                  <input type="number" placeholder="Cash" value="${STATE.mixedCash}" oninput="STATE.mixedCash=Number(this.value)||0" />
+                  <input type="number" placeholder="Card" value="${STATE.mixedCard}" oninput="STATE.mixedCard=Number(this.value)||0" />
+                  <input type="number" placeholder="Credit" value="${STATE.mixedCredit}" oninput="STATE.mixedCredit=Number(this.value)||0" />
+                </div>
+              </div>
+            `}
+          </div>
+          <div class="total-row"><span>${t("balance")}</span><span class="mono" id="changeReadout">${fmtLKR(Math.max(0, STATE.paidAmount - calc.grandTotal))}</span></div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px;">
+          <button class="warn pay-big-btn" onclick="savePendingBill()">${t("holdBill")}</button>
+          <button class="ghost pay-big-btn" onclick="clearCart()">${t("clearCart")}</button>
+        </div>
+        <button class="success pay-big-btn" style="width:100%;margin-top:8px;" onclick="completeSale()">✅ ${t("checkout")}</button>
+      </div>
+    </div>
+  `;
+  document.getElementById("posSearchInput")?.focus();
+}
+
+function renderPosCatalogHtml(list) {
+  if (!list.length) return `<div class="muted" style="padding:18px;">No products found. Use "+ Add Product".</div>`;
+  return list.map(p => `
+    <button class="pos-product-card" onclick="addToCart('${p.id}')" ${p.stock <= 0 ? 'style="opacity:0.55;"' : ""}>
+      <div style="font-weight:700;font-size:14px;">${escapeHtml(p.name)}</div>
+      <div class="p-price mono">${fmtLKR(p.sellingPrice)}</div>
+      <div class="p-stock">SKU: ${escapeHtml(p.sku || "-")} • Stock: ${p.stock}</div>
+    </button>
+  `).join("");
+}
+
+function renderPosCatalogOnly() {
+  const el = document.getElementById("posCatalog");
+  if (el) el.innerHTML = renderPosCatalogHtml(getPosProducts());
+}
+
+function addFirstMatchedProduct() {
+  const list = getPosProducts();
+  if (list.length) {
+    addToCart(list[0].id);
+    STATE.posSearch = "";
+    renderPOS(document.getElementById("mainContent"));
+  }
+}
+
+function addToCart(productId) {
+  const p = (STATE.cache.products || []).find(x => x.id === productId);
+  if (!p) return;
+  if (p.stock <= 0) return toast("Out of stock!", "err");
+  const existing = STATE.cart.find(c => c.productId === p.id);
+  if (existing) {
+    if (existing.qty + 1 > p.stock) return toast("Exceeds available stock", "err");
+    existing.qty += 1;
+  } else {
+    STATE.cart.push({
+      productId: p.id, sku: p.sku, barcode: p.barcode, name: p.name,
+      price: Number(p.sellingPrice), cost: Number(p.purchasePrice), qty: 1, disc: 0, maxStock: p.stock
+    });
+  }
+  renderPOS(document.getElementById("mainContent"));
+}
+
+function updateCartQty(idx, delta) {
+  const item = STATE.cart[idx];
+  if (!item) return;
+  const next = item.qty + delta;
+  if (next <= 0) STATE.cart.splice(idx, 1);
+  else if (next > item.maxStock) return toast("Exceeds available stock", "err");
+  else item.qty = next;
+  renderPOS(document.getElementById("mainContent"));
+}
+
+function clearCart() {
+  STATE.cart = [];
+  STATE.billDiscount = 0;
+  STATE.taxRate = 0;
+  STATE.paidAmount = 0;
+  STATE.mixedCash = STATE.mixedCard = STATE.mixedCredit = 0;
+  STATE.editingPendingId = null;
+  renderPOS(document.getElementById("mainContent"));
+}
+
+function computeCartTotals() {
+  let subtotal = 0, itemDisc = 0;
+  for (const i of STATE.cart) {
+    subtotal += i.price * i.qty;
+    itemDisc += Number(i.disc || 0);
+  }
+  const afterDisc = Math.max(0, subtotal - itemDisc - Number(STATE.billDiscount || 0));
+  const taxAmt = afterDisc * (Number(STATE.taxRate || 0) / 100);
+  const grandTotal = afterDisc + taxAmt;
+  return { subtotal, totalDisc: itemDisc + Number(STATE.billDiscount || 0), taxAmt, grandTotal };
+}
+
+function updateChangeReadout(grandTotal) {
+  const el = document.getElementById("changeReadout");
+  if (el) el.textContent = fmtLKR(Math.max(0, STATE.paidAmount - grandTotal));
+}
+
+async function savePendingBill() {
+  if (!STATE.cart.length) return toast("Cart is empty", "err");
+  const shopId = getEffectiveShopId();
+  const bill = {
+    id: STATE.editingPendingId || uid("pend"),
+    shopId,
+    customerId: STATE.cartCustomerId || null,
+    cashierId: STATE.user.id,
+    items: JSON.parse(JSON.stringify(STATE.cart)),
+    billDiscount: STATE.billDiscount,
+    taxRate: STATE.taxRate,
+    updatedAt: new Date().toISOString()
+  };
+  await dbPut("pending_bills", bill);
+  await writeAudit("HOLD_BILL", `Saved pending bill ${bill.id}`, shopId);
+  toast("Pending bill saved", "ok");
+  clearCart();
+}
+
+async function openPendingBillsModal() {
+  const bills = scopedShopFilter(STATE.cache.pending_bills || []);
+  openModal(`
+    <h3>Pending Bills (${bills.length})</h3>
+    ${bills.length ? bills.map(b => {
+      const sum = b.items.reduce((a, i) => a + i.price * i.qty - (i.disc || 0), 0);
+      return `<div class="card" style="margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;">
+        <div><strong>${b.id}</strong><br><span class="muted">${b.items.length} items • ${fmtLKR(sum)}</span></div>
+        <div style="display:flex;gap:6px;">
+          <button class="sm primary" onclick="restorePendingBill('${b.id}')">Restore</button>
+          <button class="sm danger" onclick="deletePendingBill('${b.id}')">Cancel</button>
+        </div>
+      </div>`;
+    }).join("") : '<p class="muted">No pending bills.</p>'}
+    <button class="ghost" onclick="closeModal()">Close</button>
+  `);
+}
+
+async function restorePendingBill(id) {
+  const b = (STATE.cache.pending_bills || []).find(x => x.id === id);
+  if (!b) return;
+  STATE.cart = b.items;
+  STATE.cartCustomerId = b.customerId || "";
+  STATE.billDiscount = b.billDiscount || 0;
+  STATE.taxRate = b.taxRate || 0;
+  STATE.editingPendingId = b.id;
+  closeModal();
+  renderPOS(document.getElementById("mainContent"));
+}
+
+async function deletePendingBill(id) {
+  await dbDelete("pending_bills", id);
+  openPendingBillsModal();
+}
+
+async function completeSale() {
+  if (STATE.isCompletingSale) return;
+  if (!hasPerm("new_billing")) return toast("Permission denied", "err");
+  if (!STATE.cart.length) return toast("Add items to bill first", "err");
+
+  STATE.isCompletingSale = true;
+  try {
+    const shopId = getEffectiveShopId();
+    const shop = (STATE.cache.shops || []).find(s => s.id === shopId);
+    const calc = computeCartTotals();
+
+    let paidCash = 0, paidCard = 0, paidCredit = 0;
+    if (STATE.payMethod === "CASH") paidCash = STATE.paidAmount || calc.grandTotal;
+    else if (STATE.payMethod === "CARD") paidCard = STATE.paidAmount || calc.grandTotal;
+    else if (STATE.payMethod === "CREDIT") paidCredit = calc.grandTotal;
+    else {
+      paidCash = Number(STATE.mixedCash || 0);
+      paidCard = Number(STATE.mixedCard || 0);
+      paidCredit = Number(STATE.mixedCredit || 0);
+    }
+
+    if (paidCredit > 0 && !STATE.cartCustomerId) {
+      return toast("Select a customer for Credit / Mixed Credit sale", "err");
+    }
+
+    // Atomic IndexedDB transaction for sale + stock deduction + customer credit
+    const seq = (shop?.seq || 1);
+    const invoiceNo = `${shop?.prefix || "INV-"}${String(seq).padStart(5, "0")}`;
+    const saleId = uid("sale");
+
+    const tx = STATE.db.transaction(["shops", "products", "sales", "sale_items", "stock_movements", "customers", "pending_bills"], "readwrite");
+    const prodStore = tx.objectStore("products");
+    const itemSnapshots = [];
+    let grossCost = 0;
+
+    for (const item of STATE.cart) {
+      const p = await new Promise((res, rej) => {
+        const r = prodStore.get(item.productId);
+        r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error);
+      });
+      if (!p || p.stock < item.qty) {
+        tx.abort();
+        return toast(`Insufficient stock for ${item.name}`, "err");
+      }
+      p.stock -= item.qty;
+      prodStore.put(p);
+      grossCost += Number(p.purchasePrice || 0) * item.qty;
+
+      const snap = {
+        id: uid("si"), saleId, shopId, productId: p.id, name: p.name,
+        sku: p.sku, qty: item.qty, price: item.price, cost: p.purchasePrice,
+        disc: item.disc || 0, total: Math.max(0, item.price * item.qty - (item.disc || 0))
+      };
+      itemSnapshots.push(snap);
+      tx.objectStore("sale_items").put(snap);
+      tx.objectStore("stock_movements").put({
+        id: uid("mov"), shopId, productId: p.id, type: "SALE_OUT",
+        qty: -item.qty, reason: `Invoice ${invoiceNo}`, date: new Date().toISOString(), user: STATE.user.username
+      });
+    }
+
+    const totalPaid = paidCash + paidCard;
+    const change = Math.max(0, totalPaid - (calc.grandTotal - paidCredit));
+
+    const saleRecord = {
+      id: saleId, invoiceNo, shopId,
+      customerId: STATE.cartCustomerId || null,
+      cashierId: STATE.user.id, cashierName: STATE.user.name,
+      date: new Date().toISOString(),
+      subtotal: calc.subtotal, discount: calc.totalDisc, tax: calc.taxAmt,
+      total: calc.grandTotal, costTotal: grossCost,
+      profit: calc.grandTotal - calc.taxAmt - grossCost,
+      payMethod: STATE.payMethod, paidCash, paidCard, paidCredit, change,
+      status: "COMPLETED", items: itemSnapshots
+    };
+    tx.objectStore("sales").put(saleRecord);
+
+    if (shop) {
+      shop.seq = seq + 1;
+      shop.cashBalance = Number(shop.cashBalance || 0) + paidCash - change;
+      tx.objectStore("shops").put(shop);
+    }
+
+    if (STATE.cartCustomerId && paidCredit > 0) {
+      const custStore = tx.objectStore("customers");
+      const cust = await new Promise((res, rej) => {
+        const r = custStore.get(STATE.cartCustomerId);
+        r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error);
+      });
+      if (cust) {
+        cust.outstanding = Number(cust.outstanding || 0) + paidCredit;
+        custStore.put(cust);
+      }
+    }
+
+    if (STATE.editingPendingId) tx.objectStore("pending_bills").delete(STATE.editingPendingId);
+
+    await new Promise((res, rej) => { tx.oncomplete = res; tx.onerror = () => rej(tx.error); });
+    Object.keys(STATE.cache).forEach(k => STATE.cache[k] = null);
+    await writeAudit("SALE_COMPLETE", `Invoice ${invoiceNo} Total ${fmtLKR(calc.grandTotal)}`, shopId);
+
+    toast(`Sale completed: ${invoiceNo}`, "ok");
+    clearCart();
+    printInvoice(saleRecord);
+  } catch (err) {
+    toast("Sale failed: " + err.message, "err");
+  } finally {
+    STATE.isCompletingSale = false;
+  }
+}
+
+async function openSalesHistoryModal() {
+  const sales = scopedShopFilter(STATE.cache.sales || [])
+    .filter(s => hasPerm("view_all_bills") || (hasPerm("view_own_bills") && s.cashierId === STATE.user.id))
+    .sort((a, b) => b.date.localeCompare(a.date));
+
+  openModal(`
+    <h3>Sales History (${sales.length})</h3>
+    <input placeholder="Filter invoice no..." oninput="filterSalesTable(this.value)" style="margin-bottom:10px;" />
+    <div style="max-height:55vh;overflow:auto;">
+      <table id="salesHistTable">
+        <thead><tr><th>Invoice</th><th>Date</th><th>Total</th><th>Status</th><th>Actions</th></tr></thead>
+        <tbody>
+          ${sales.map(s => `
+            <tr>
+              <td class="mono">${escapeHtml(s.invoiceNo)}</td>
+              <td>${s.date.slice(0, 16).replace("T", " ")}</td>
+              <td class="mono">${fmtLKR(s.total)}</td>
+              <td><span class="badge ${s.status==="VOID"?"bad":"ok"}">${s.status}</span></td>
+              <td style="display:flex;gap:4px;">
+                <button class="sm" onclick='printInvoice(${JSON.stringify(s)})'>Print</button>
+                ${s.status !== "VOID" && hasPerm("void_bills") ? `<button class="sm danger" onclick="voidSale('${s.id}')">Void</button>` : ""}
+              </td>
+            </tr>
+          `).join("")}
+        </tbody>
+      </table>
+    </div>
+  `);
+}
+
+function filterSalesTable(q) {
+  q = q.toLowerCase();
+  document.querySelectorAll("#salesHistTable tbody tr").forEach(tr => {
+    tr.style.display = tr.textContent.toLowerCase().includes(q) ? "" : "none";
+  });
+}
+
+async function voidSale(saleId) {
+  if (!confirm("Void this sale? Stock and customer credit will be reversed; audit trail kept.")) return;
+  const sale = (STATE.cache.sales || []).find(s => s.id === saleId);
+  if (!sale || sale.status === "VOID") return;
+
+  for (const item of sale.items || []) {
+    const p = (STATE.cache.products || []).find(x => x.id === item.productId);
+    if (p) {
+      p.stock += item.qty;
+      await dbPut("products", p);
+      await dbPut("stock_movements", {
+        id: uid("mov"), shopId: sale.shopId, productId: p.id, type: "VOID_IN",
+        qty: item.qty, reason: `Void ${sale.invoiceNo}`, date: new Date().toISOString(), user: STATE.user.username
+      });
+    }
+  }
+  if (sale.customerId && sale.paidCredit > 0) {
+    const cust = (STATE.cache.customers || []).find(c => c.id === sale.customerId);
+    if (cust) { cust.outstanding = Math.max(0, Number(cust.outstanding || 0) - sale.paidCredit); await dbPut("customers", cust); }
+  }
+  const shop = (STATE.cache.shops || []).find(s => s.id === sale.shopId);
+  if (shop) { shop.cashBalance = Number(shop.cashBalance || 0) - (sale.paidCash || 0); await dbPut("shops", shop); }
+
+  sale.status = "VOID";
+  sale.voidedBy = STATE.user.username;
+  sale.voidedAt = new Date().toISOString();
+  await dbPut("sales", sale);
+  await writeAudit("VOID_SALE", `Voided ${sale.invoiceNo}`, sale.shopId);
+  toast("Sale voided safely", "ok");
+  openSalesHistoryModal();
+}
+
+function printInvoice(sale) {
+  const shop = (STATE.cache.shops || []).find(s => s.id === sale.shopId) || {};
+  const width = shop.receiptSize === "58mm" ? "58mm" : shop.receiptSize === "A4" ? "210mm" : "80mm";
+  const area = document.getElementById("printArea");
+  area.innerHTML = `
+    <div style="width:${width};margin:0 auto;font-family:monospace;font-size:12px;">
+      <h3 style="text-align:center;margin:0;">${escapeHtml(shop.name || "NEXORA POS")}</h3>
+      <div style="text-align:center;">${escapeHtml(shop.address || "")} • ${escapeHtml(shop.phone1 || "")}</div>
+      <div style="text-align:center;">${escapeHtml(shop.greeting || "")}</div>
+      <hr/>
+      <div>Invoice: <b>${escapeHtml(sale.invoiceNo)}</b> • Status: ${sale.status}</div>
+      <div>Date: ${sale.date.slice(0, 19).replace("T", " ")} • Cashier: ${escapeHtml(sale.cashierName || "")}</div>
+      <hr/>
+      <table style="width:100%;border-collapse:collapse;">
+        ${(sale.items || []).map(i => `<tr><td>${escapeHtml(i.name)} x${i.qty}</td><td style="text-align:right;">${fmtLKR(i.total)}</td></tr>`).join("")}
+      </table>
+      <hr/>
+      <div>Discount: ${fmtLKR(sale.discount)} | Tax: ${fmtLKR(sale.tax)}</div>
+      <div style="font-size:15px;"><b>TOTAL: ${fmtLKR(sale.total)}</b></div>
+      <div>Paid: Cash ${fmtLKR(sale.paidCash)} | Card ${fmtLKR(sale.paidCard)} | Credit ${fmtLKR(sale.paidCredit)}</div>
+      <p style="text-align:center;">${escapeHtml(shop.footer || "Thank you!")}</p>
+    </div>
+  `;
+  area.classList.remove("hidden");
+  window.print();
+  setTimeout(() => area.classList.add("hidden"), 400);
+}
+
+/* ---------------- SCANNER (CAMERA / USB / QR) ---------------- */
+function openScannerModal(mode) {
+  openModal(`
+    <h3>Barcode / QR Scanner (${mode.toUpperCase()})</h3>
+    <p class="muted">Supports USB/Bluetooth keyboard-wedge scanners + Camera BarcodeDetector API.</p>
+    <video id="camVideo" autoplay playsinline style="width:100%;max-height:260px;background:#000;border-radius:12px;"></video>
+    <div style="margin-top:10px;display:flex;gap:8px;">
+      <input id="manualScanCode" placeholder="Scan or type barcode/SKU..." onkeydown="if(event.key==='Enter')applyScannedCode('${mode}',this.value)" />
+      <button class="primary" onclick="applyScannedCode('${mode}',document.getElementById('manualScanCode').value)">Apply</button>
+    </div>
+    <button class="ghost" style="margin-top:10px;" onclick="closeModal()">Close</button>
+  `);
+  startCameraScan(mode);
+}
+
+async function startCameraScan(mode) {
+  try {
+    if (!navigator.mediaDevices?.getUserMedia) return;
+    const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" } });
+    STATE.scannerStream = stream;
+    const video = document.getElementById("camVideo");
+    if (video) video.srcObject = stream;
+    if ("BarcodeDetector" in window) {
+      const detector = new BarcodeDetector({ formats: ["ean_13", "code_128", "qr_code", "ean_8", "upc_a"] });
+      STATE.scannerTimer = setInterval(async () => {
+        if (!video || video.readyState < 2) return;
+        const codes = await detector.detect(video);
+        if (codes.length) applyScannedCode(mode, codes[0].rawValue);
+      }, 650);
+    }
+  } catch (_) {}
+}
+
+function stopScanner() {
+  if (STATE.scannerTimer) { clearInterval(STATE.scannerTimer); STATE.scannerTimer = null; }
+  if (STATE.scannerStream) { STATE.scannerStream.getTracks().forEach(t => t.stop()); STATE.scannerStream = null; }
+}
+
+function applyScannedCode(mode, code) {
+  code = (code || "").trim();
+  if (!code) return;
+  stopScanner();
+  closeModal();
+  if (mode === "pos") {
+    const p = (STATE.cache.products || []).find(x => x.shopId === getEffectiveShopId() && (x.barcode === code || x.sku === code || x.qrCode === code));
+    if (p) { addToCart(p.id); toast(`Added ${p.name}`, "ok"); }
+    else toast(`No product for code: ${code}`, "err");
+  } else if (mode === "product") {
+    const inp = document.getElementById("pfBarcode");
+    if (inp) inp.value = code;
+  }
+}
+
+/* ---------------- 2. DASHBOARD ---------------- */
+function renderDashboard(container) {
+  const sales = scopedShopFilter(STATE.cache.sales || []).filter(s => s.status !== "VOID");
+  const products = scopedShopFilter(STATE.cache.products || []);
+  const expenses = scopedShopFilter(STATE.cache.expenses || []);
+  const customers = scopedShopFilter(STATE.cache.customers || []);
+  const shops = allowedShops(STATE.cache.shops || []);
+  const today = todayStr();
+
+  const todaySales = sales.filter(s => s.date.startsWith(today));
+  const todaySalesSum = todaySales.reduce((a, s) => a + s.total, 0);
+  const todayProfitSum = hasPerm("view_profit") ? todaySales.reduce((a, s) => a + s.profit, 0) : 0;
+  const lowStock = products.filter(p => p.stock <= p.minStock);
+  const creditSum = customers.reduce((a, c) => a + Number(c.outstanding || 0), 0);
+  const cashSum = (STATE.activeShopId === "ALL" ? shops : shops.filter(s => s.id === STATE.activeShopId)).reduce((a, s) => a + Number(s.cashBalance || 0), 0);
+  const expSum = expenses.reduce((a, e) => a + Number(e.amount || 0), 0);
+
+  container.innerHTML = `
+    <div class="section-head">
+      <h2 class="section-title">${t("dashboard")} (${STATE.activeShopId === "ALL" ? "All Shops Consolidated" : "Shop View"})</h2>
+      <button class="primary" onclick="switchTab('pos')">🧾 Go to POS Billing</button>
+    </div>
+    <div class="kpi-grid">
+      <div class="kpi"><div class="kpi-label">Today's Sales</div><div class="kpi-val mono">${fmtLKR(todaySalesSum)}</div></div>
+      <div class="kpi"><div class="kpi-label">Today's Profit</div><div class="kpi-val mono">${hasPerm("view_profit") ? fmtLKR(todayProfitSum) : "Restricted"}</div></div>
+      <div class="kpi"><div class="kpi-label">Total Bills</div><div class="kpi-val mono">${sales.length}</div></div>
+      <div class="kpi"><div class="kpi-label">Total Products</div><div class="kpi-val mono">${products.length}</div></div>
+      <div class="kpi"><div class="kpi-label">Low Stock Alerts</div><div class="kpi-val mono" style="color:var(--warn);">${lowStock.length}</div></div>
+      <div class="kpi"><div class="kpi-label">Outstanding Credit</div><div class="kpi-val mono">${fmtLKR(creditSum)}</div></div>
+      <div class="kpi"><div class="kpi-label">Cash Balance</div><div class="kpi-val mono">${fmtLKR(cashSum)}</div></div>
+      <div class="kpi"><div class="kpi-label">Total Expenses</div><div class="kpi-val mono">${fmtLKR(expSum)}</div></div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>Last 7 Days Sales Chart</h3>
+        <canvas id="dashChart" class="chart"></canvas>
+      </div>
+      <div class="card">
+        <h3>Recent Transactions</h3>
+        <table>
+          <thead><tr><th>Invoice</th><th>Shop</th><th>Total</th><th>Status</th></tr></thead>
+          <tbody>
+            ${sales.slice(-8).reverse().map(s => `
+              <tr><td class="mono">${escapeHtml(s.invoiceNo)}</td><td>${escapeHtml(s.shopId)}</td><td class="mono">${fmtLKR(s.total)}</td><td><span class="badge ok">${s.status}</span></td></tr>
+            `).join("") || '<tr><td colspan="4" class="muted">No sales yet</td></tr>'}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+  drawSalesChart("dashChart", sales);
+}
+
+function drawSalesChart(canvasId, sales) {
+  const c = document.getElementById(canvasId);
+  if (!c) return;
+  const ctx = c.getContext("2d");
+  const w = c.width = c.clientWidth || 500;
+  const h = c.height = c.clientHeight || 220;
+  ctx.clearRect(0, 0, w, h);
+
+  const days = [];
+  for (let i = 6; i >= 0; i--) {
+    const d = new Date(Date.now() - i * 86400000).toISOString().slice(0, 10);
+    const sum = sales.filter(s => s.date.startsWith(d)).reduce((a, x) => a + x.total, 0);
+    days.push({ label: d.slice(5), sum });
+  }
+  const max = Math.max(1, ...days.map(d => d.sum));
+  const barW = (w - 60) / days.length;
+  days.forEach((d, idx) => {
+    const bh = ((d.sum / max) * (h - 54));
+    const x = 35 + idx * barW;
+    const y = h - 30 - bh;
+    ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue("--accent").trim() || "#06b6d4";
+    ctx.fillRect(x, y, Math.max(16, barW - 14), bh);
+    ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue("--muted").trim() || "#94a9c9";
+    ctx.font = "11px sans-serif";
+    ctx.fillText(d.label, x, h - 12);
+  });
+}
+
+/* ---------------- 3. PRODUCTS & RECYCLE BIN ---------------- */
+function renderProducts(container) {
+  const products = scopedShopFilter(STATE.cache.products || []);
+  const deleted = scopedShopFilter(STATE.cache.recycle_products || []);
+  container.innerHTML = `
+    <div class="section-head">
+      <h2 class="section-title">${t("products")} (${products.length})</h2>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        ${hasPerm("add_products") ? `<button class="primary" onclick="openProductModal()">${t("addProductShortcut")}</button>` : ""}
+        <button onclick="exportProductsCsv()">Export CSV</button>
+      </div>
+    </div>
+    <div class="card" style="overflow:auto;">
+      <table>
+        <thead><tr><th>Name</th><th>Category</th><th>SKU / Barcode</th><th>Cost</th><th>Price</th><th>Stock</th><th>Actions</th></tr></thead>
+        <tbody>
+          ${products.map(p => `
+            <tr>
+              <td><strong>${escapeHtml(p.name)}</strong></td>
+              <td>${escapeHtml(p.category || "-")}</td>
+              <td class="mono">${escapeHtml(p.sku || "")} / ${escapeHtml(p.barcode || "")}</td>
+              <td class="mono">${fmtLKR(p.purchasePrice)}</td>
+              <td class="mono">${fmtLKR(p.sellingPrice)}</td>
+              <td><span class="badge ${p.stock <= p.minStock ? "bad" : "ok"}">${p.stock}</span></td>
+              <td style="display:flex;gap:4px;">
+                ${hasPerm("edit_products") ? `<button class="sm" onclick="openProductModal('${p.id}')">Edit</button>` : ""}
+                ${hasPerm("delete_products") ? `<button class="sm danger" onclick="recycleProduct('${p.id}')">Delete</button>` : ""}
+              </td>
+            </tr>
+          `).join("")}
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card" style="margin-top:16px;">
+      <h3>Recycle Bin (${deleted.length})</h3>
+      <table>
+        <thead><tr><th>Name</th><th>SKU</th><th>Actions</th></tr></thead>
+        <tbody>
+          ${deleted.map(p => `
+            <tr>
+              <td>${escapeHtml(p.name)}</td><td class="mono">${escapeHtml(p.sku || "")}</td>
+              <td style="display:flex;gap:6px;">
+                <button class="sm success" onclick="restoreProduct('${p.id}')">Restore</button>
+                <button class="sm danger" onclick="permDeleteProduct('${p.id}')">Permanent Delete</button>
+              </td>
+            </tr>
+          `).join("") || '<tr><td colspan="3" class="muted">Empty</td></tr>'}
+        </tbody>
+      </table>
+    </div>
+  `;
+}
+
+function openProductModal(id = null) {
+  const p = id ? (STATE.cache.products || []).find(x => x.id === id) : {};
+  const suppliers = STATE.cache.suppliers || [];
+  openModal(`
+    <h3>${id ? "Edit Product" : "Add Product"}</h3>
+    <div class="form-row">
+      <div><label>Name</label><input id="pfName" value="${escapeHtml(p.name || "")}" /></div>
+      <div><label>Category</label><input id="pfCat" value="${escapeHtml(p.category || "General")}" /></div>
+    </div>
+    <div class="form-row">
+      <div><label>SKU</label><input id="pfSku" value="${escapeHtml(p.sku || "")}" /></div>
+      <div><label>Barcode</label><div style="display:flex;gap:6px;"><input id="pfBarcode" value="${escapeHtml(p.barcode || "")}" /><button class="sm" onclick="openScannerModal('product')">📷</button></div></div>
+    </div>
+    <div class="form-row">
+      <div><label>Purchase Price (Rs.)</label><input id="pfCost" type="number" value="${p.purchasePrice || 0}" /></div>
+      <div><label>Selling Price (Rs.)</label><input id="pfPrice" type="number" value="${p.sellingPrice || 0}" /></div>
+    </div>
+    <div class="form-row">
+      <div><label>Stock Qty</label><input id="pfStock" type="number" value="${p.stock || 0}" ${id ? "disabled" : ""} /></div>
+      <div><label>Min Stock</label><input id="pfMin" type="number" value="${p.minStock || 5}" /></div>
+      <div><label>Supplier</label><select id="pfSupp"><option value="">None</option>${suppliers.map(s => `<option value="${s.id}" ${p.supplierId===s.id?"selected":""}>${escapeHtml(s.name)}</option>`).join("")}</select></div>
+    </div>
+    <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px;">
+      <button class="ghost" onclick="closeModal()">Cancel</button>
+      <button class="primary" onclick="saveProduct('${id || ""}')">Save</button>
+    </div>
+  `);
+}
+
+async function saveProduct(id) {
+  const name = document.getElementById("pfName").value.trim();
+  if (!name) return toast("Product name required", "err");
+  const existing = id ? (STATE.cache.products || []).find(x => x.id === id) : null;
+  const barcode = document.getElementById("pfBarcode").value.trim() || uid("bc");
+  const obj = {
+    id: id || uid("prd"),
+    shopId: existing?.shopId || getEffectiveShopId(),
+    name,
+    category: document.getElementById("pfCat").value.trim() || "General",
+    sku: document.getElementById("pfSku").value.trim(),
+    barcode,
+    qrCode: `QR:${barcode}`,
+    purchasePrice: Number(document.getElementById("pfCost").value) || 0,
+    sellingPrice: Number(document.getElementById("pfPrice").value) || 0,
+    stock: existing ? existing.stock : (Number(document.getElementById("pfStock").value) || 0),
+    minStock: Number(document.getElementById("pfMin").value) || 0,
+    supplierId: document.getElementById("pfSupp").value
+  };
+  await dbPut("products", obj);
+  await writeAudit(id ? "PRODUCT_EDIT" : "PRODUCT_ADD", `Saved ${obj.name}`, obj.shopId);
+  closeModal();
+  toast("Product saved", "ok");
+  renderActiveTab();
+}
+
+async function recycleProduct(id) {
+  const p = (STATE.cache.products || []).find(x => x.id === id);
+  if (!p) return;
+  await dbPut("recycle_products", p);
+  await dbDelete("products", id);
+  await writeAudit("PRODUCT_RECYCLE", `Moved ${p.name} to recycle bin`, p.shopId);
+  renderActiveTab();
+}
+
+async function restoreProduct(id) {
+  const p = (STATE.cache.recycle_products || []).find(x => x.id === id);
+  if (!p) return;
+  await dbPut("products", p);
+  await dbDelete("recycle_products", id);
+  renderActiveTab();
+}
+
+async function permDeleteProduct(id) {
+  if (!confirm("Permanently remove from recycle bin? Historical invoices remain untouched.")) return;
+  await dbDelete("recycle_products", id);
+  renderActiveTab();
+}
+
+function exportProductsCsv() {
+  const rows = scopedShopFilter(STATE.cache.products || []);
+  const csv = ["id,shopId,name,category,sku,barcode,purchasePrice,sellingPrice,stock,minStock"]
+    .concat(rows.map(p => [p.id, p.shopId, p.name, p.category, p.sku, p.barcode, p.purchasePrice, p.sellingPrice, p.stock, p.minStock].map(v => `"${String(v||"").replace(/"/g,'""')}"`).join(",")))
+    .join("\n");
+  downloadFile("nexora_products.csv", csv, "text/csv");
+}
+
+/* ---------------- 4. INVENTORY & INTER-SHOP TRANSFERS ---------------- */
+function renderInventory(container) {
+  const products = scopedShopFilter(STATE.cache.products || []);
+  const shops = STATE.cache.shops || [];
+  const movements = scopedShopFilter(STATE.cache.stock_movements || []).slice(-30).reverse();
+  const transfers = (STATE.cache.stock_transfers || []).slice(-20).reverse();
+
+  container.innerHTML = `
+    <div class="section-head"><h2 class="section-title">${t("inventory")}</h2></div>
+    <div class="grid-2">
+      <div class="card">
+        <h3>Stock In / Out / Adjust</h3>
+        <div class="form-row">
+          <div><label>Product</label><select id="smProd">${products.map(p => `<option value="${p.id}">${escapeHtml(p.name)} (${p.stock})</option>`).join("")}</select></div>
+          <div><label>Type</label><select id="smType"><option value="STOCK_IN">Stock In (+)</option><option value="STOCK_OUT">Stock Out (-)</option><option value="ADJUST">Set Exact Stock</option></select></div>
+        </div>
+        <div class="form-row">
+          <div><label>Qty</label><input id="smQty" type="number" min="0" value="1" /></div>
+          <div><label>Reason</label><input id="smReason" placeholder="Purchase / Damage / Audit" /></div>
+        </div>
+        <button class="primary" onclick="applyStockMovement()">Record Stock Change</button>
+      </div>
+
+      ${STATE.user.role === "OWNER" ? `
+      <div class="card">
+        <h3>Transfer Stock Between Shops</h3>
+        <div class="form-row">
+          <div><label>From Shop</label><select id="trFrom">${shops.map(s => `<option value="${s.id}">${escapeHtml(s.name)}</option>`).join("")}</select></div>
+          <div><label>To Shop</label><select id="trTo">${shops.map(s => `<option value="${s.id}">${escapeHtml(s.name)}</option>`).join("")}</select></div>
+        </div>
+        <div class="form-row">
+          <div><label>Product SKU / Name</label><input id="trProdQuery" placeholder="Enter SKU or Barcode" /></div>
+          <div><label>Quantity</label><input id="trQty" type="number" min="1" value="1" /></div>
+        </div>
+        <button class="warn" onclick="transferStock()">Execute Atomic Transfer</button>
+      </div>` : ""}
+    </div>
+
+    <div class="grid-2" style="margin-top:16px;">
+      <div class="card" style="overflow:auto;">
+        <h3>Stock Movement History</h3>
+        <table><thead><tr><th>Date</th><th>Type</th><th>Qty</th><th>Reason</th><th>User</th></tr></thead>
+        <tbody>${movements.map(m => `<tr><td>${m.date.slice(0,16).replace("T"," ")}</td><td>${m.type}</td><td class="mono">${m.qty}</td><td>${escapeHtml(m.reason||"")}</td><td>${escapeHtml(m.user||"")}</td></tr>`).join("")}</tbody></table>
+      </div>
+      <div class="card" style="overflow:auto;">
+        <h3>Inter-Shop Transfers</h3>
+        <table><thead><tr><th>Date</th><th>From → To</th><th>Item</th><th>Qty</th></tr></thead>
+        <tbody>${transfers.map(tr => `<tr><td>${tr.date.slice(0,10)}</td><td>${tr.fromShopId} → ${tr.toShopId}</td><td>${escapeHtml(tr.productName)}</td><td class="mono">${tr.qty}</td></tr>`).join("")}</tbody></table>
+      </div>
+    </div>
+  `;
+}
+
+async function applyStockMovement() {
+  if (!hasPerm("add_stock")) return toast("Permission denied", "err");
+  const pid = document.getElementById("smProd").value;
+  const type = document.getElementById("smType").value;
+  const qty = Number(document.getElementById("smQty").value) || 0;
+  const reason = document.getElementById("smReason").value.trim() || type;
+  const p = (STATE.cache.products || []).find(x => x.id === pid);
+  if (!p) return;
+
+  let delta = qty;
+  if (type === "STOCK_OUT") delta = -Math.abs(qty);
+  else if (type === "ADJUST") delta = qty - p.stock;
+
+  if (p.stock + delta < 0) return toast("Stock cannot go below 0", "err");
+  p.stock += delta;
+  await dbPut("products", p);
+  await dbPut("stock_movements", { id: uid("mov"), shopId: p.shopId, productId: p.id, type, qty: delta, reason, date: new Date().toISOString(), user: STATE.user.username });
+  await writeAudit("STOCK_MOVE", `${type} ${delta} on ${p.name}`, p.shopId);
+  toast("Stock updated", "ok");
+  renderActiveTab();
+}
+
+async function transferStock() {
+  if (STATE.user.role !== "OWNER") return toast("Owner only", "err");
+  const fromId = document.getElementById("trFrom").value;
+  const toId = document.getElementById("trTo").value;
+  const q = document.getElementById("trProdQuery").value.trim().toLowerCase();
+  const qty = Number(document.getElementById("trQty").value) || 0;
+  if (fromId === toId || qty <= 0) return toast("Select two different shops and valid qty", "err");
+
+  const src = (STATE.cache.products || []).find(p => p.shopId === fromId && (p.sku?.toLowerCase() === q || p.barcode?.toLowerCase() === q || p.name.toLowerCase().includes(q)));
+  if (!src || src.stock < qty) return toast("Source shop lacks sufficient stock", "err");
+
+  src.stock -= qty;
+  await dbPut("products", src);
+
+  let dst = (STATE.cache.products || []).find(p => p.shopId === toId && (p.sku && p.sku === src.sku || p.barcode === src.barcode));
+  if (dst) {
+    dst.stock += qty;
+    await dbPut("products", dst);
+  } else {
+    dst = { ...src, id: uid("prd"), shopId: toId, stock: qty };
+    await dbPut("products", dst);
+  }
+
+  const now = new Date().toISOString();
+  await dbPut("stock_transfers", { id: uid("tr"), fromShopId: fromId, toShopId: toId, productName: src.name, qty, date: now, user: STATE.user.username });
+  await dbPut("stock_movements", { id: uid("mov"), shopId: fromId, productId: src.id, type: "TRANSFER_OUT", qty: -qty, reason: `To ${toId}`, date: now, user: STATE.user.username });
+  await dbPut("stock_movements", { id: uid("mov"), shopId: toId, productId: dst.id, type: "TRANSFER_IN", qty, reason: `From ${fromId}`, date: now, user: STATE.user.username });
+  await writeAudit("STOCK_TRANSFER", `Transferred ${qty}x ${src.name} ${fromId}->${toId}`);
+  toast("Stock transfer completed", "ok");
+  renderActiveTab();
+}
+
+/* ---------------- 5. CUSTOMERS, SUPPLIERS, EXPENSES ---------------- */
+function renderCustomers(container) {
+  const list = scopedShopFilter(STATE.cache.customers || []);
+  container.innerHTML = `
+    <div class="section-head"><h2 class="section-title">${t("customers")}</h2><button class="primary" onclick="openCustomerModal()">+ Add Customer</button></div>
+    <div class="card" style="overflow:auto;"><table><thead><tr><th>Name</th><th>Phone</th><th>Credit Limit</th><th>Outstanding</th><th>Pay</th></tr></thead><tbody>
+      ${list.map(c => `<tr><td>${escapeHtml(c.name)}</td><td>${escapeHtml(c.phone||"")}</td><td class="mono">${fmtLKR(c.creditLimit)}</td><td class="mono" style="color:var(--warn);">${fmtLKR(c.outstanding)}</td><td><button class="sm success" onclick="receiveCustomerPayment('${c.id}')">Receive Payment</button></td></tr>`).join("")}
+    </tbody></table></div>
+  `;
+}
+
+function openCustomerModal() {
+  openModal(`<h3>Add Customer</h3>
+    <div class="form-row"><div><label>Name</label><input id="cuName" /></div><div><label>Phone</label><input id="cuPhone" /></div></div>
+    <div class="form-row"><div><label>Address</label><input id="cuAddr" /></div><div><label>Credit Limit</label><input id="cuLimit" type="number" value="10000" /></div></div>
+    <button class="primary" onclick="saveCustomer()">Save</button>`);
+}
+
+async function saveCustomer() {
+  const name = document.getElementById("cuName").value.trim();
+  if (!name) return;
+  await dbPut("customers", { id: uid("cust"), shopId: getEffectiveShopId(), name, phone: document.getElementById("cuPhone").value.trim(), address: document.getElementById("cuAddr").value.trim(), creditLimit: Number(document.getElementById("cuLimit").value)||0, outstanding: 0 });
+  closeModal(); renderActiveTab();
+}
+
+async function receiveCustomerPayment(id) {
+  const c = (STATE.cache.customers || []).find(x => x.id === id);
+  if (!c) return;
+  const amt = Number(prompt(`Outstanding: ${fmtLKR(c.outstanding)}. Enter payment amount:`, c.outstanding));
+  if (!amt || amt <= 0) return;
+  c.outstanding = Math.max(0, Number(c.outstanding || 0) - amt);
+  await dbPut("customers", c);
+  await dbPut("customer_payments", { id: uid("cp"), shopId: c.shopId, customerId: c.id, amount: amt, date: new Date().toISOString() });
+  const shop = (STATE.cache.shops || []).find(s => s.id === c.shopId);
+  if (shop) { shop.cashBalance = Number(shop.cashBalance || 0) + amt; await dbPut("shops", shop); }
+  toast("Payment recorded", "ok");
+  renderActiveTab();
+}
+
+function renderSuppliers(container) {
+  const list = STATE.cache.suppliers || [];
+  container.innerHTML = `
+    <div class="section-head"><h2 class="section-title">${t("suppliers")}</h2><button class="primary" onclick="openSupplierModal()">+ Add Supplier</button></div>
+    <div class="card"><table><thead><tr><th>Name</th><th>Phone</th><th>Address</th><th>Balance</th></tr></thead><tbody>
+      ${list.map(s => `<tr><td>${escapeHtml(s.name)}</td><td>${escapeHtml(s.phone||"")}</td><td>${escapeHtml(s.address||"")}</td><td class="mono">${fmtLKR(s.balance||0)}</td></tr>`).join("")}
+    </tbody></table></div>`;
+}
+
+function openSupplierModal() {
+  openModal(`<h3>Add Supplier</h3>
+    <div class="form-row"><div><label>Name</label><input id="suName" /></div><div><label>Phone</label><input id="suPhone" /></div></div>
+    <div><label>Address</label><input id="suAddr" /></div>
+    <button class="primary" style="margin-top:10px;" onclick="saveSupplier()">Save</button>`);
+}
+
+async function saveSupplier() {
+  const name = document.getElementById("suName").value.trim();
+  if (!name) return;
+  await dbPut("suppliers", { id: uid("sup"), name, phone: document.getElementById("suPhone").value.trim(), address: document.getElementById("suAddr").value.trim(), balance: 0 });
+  closeModal(); renderActiveTab();
+}
+
+function renderExpenses(container) {
+  const list = scopedShopFilter(STATE.cache.expenses || []).slice().reverse();
+  container.innerHTML = `
+    <div class="section-head"><h2 class="section-title">${t("expenses")}</h2><button class="primary" onclick="openExpenseModal()">+ Add Expense</button></div>
+    <div class="card"><table><thead><tr><th>Date</th><th>Category</th><th>Description</th><th>Amount</th><th></th></tr></thead><tbody>
+      ${list.map(e => `<tr><td>${e.date.slice(0,10)}</td><td>${escapeHtml(e.category)}</td><td>${escapeHtml(e.description||"")}</td><td class="mono">${fmtLKR(e.amount)}</td><td><button class="sm danger" onclick="deleteExpense('${e.id}')">Delete</button></td></tr>`).join("")}
+    </tbody></table></div>`;
+}
+
+function openExpenseModal() {
+  openModal(`<h3>Add Expense</h3>
+    <div class="form-row"><div><label>Category</label><input id="exCat" value="Utilities" /></div><div><label>Amount (Rs.)</label><input id="exAmt" type="number" /></div></div>
+    <div><label>Description</label><input id="exDesc" /></div>
+    <button class="primary" style="margin-top:10px;" onclick="saveExpense()">Save</button>`);
+}
+
+async function saveExpense() {
+  const amt = Number(document.getElementById("exAmt").value) || 0;
+  if (amt <= 0) return toast("Enter valid amount", "err");
+  const shopId = getEffectiveShopId();
+  await dbPut("expenses", { id: uid("exp"), shopId, category: document.getElementById("exCat").value.trim() || "General", amount: amt, description: document.getElementById("exDesc").value.trim(), date: new Date().toISOString() });
+  const shop = (STATE.cache.shops || []).find(s => s.id === shopId);
+  if (shop) { shop.cashBalance = Number(shop.cashBalance || 0) - amt; await dbPut("shops", shop); }
+  closeModal(); renderActiveTab();
+}
+
+async function deleteExpense(id) {
+  await dbDelete("expenses", id);
+  renderActiveTab();
+}
+
+/* ---------------- 6. REPORTS & PDF CENTER ---------------- */
+function renderReports(container) {
+  const sales = scopedShopFilter(STATE.cache.sales || []).filter(s => s.status !== "VOID");
+  const expenses = scopedShopFilter(STATE.cache.expenses || []);
+  const products = scopedShopFilter(STATE.cache.products || []);
+  const totalSales = sales.reduce((a, s) => a + s.total, 0);
+  const grossProfit = hasPerm("view_profit") ? sales.reduce((a, s) => a + s.profit, 0) : 0;
+  const totalExp = expenses.reduce((a, e) => a + e.amount, 0);
+  const netProfit = grossProfit - totalExp;
+  const stockVal = products.reduce((a, p) => a + p.purchasePrice * p.stock, 0);
+  const reportsMeta = STATE.cache.reports_meta || [];
+
+  container.innerHTML = `
+    <div class="section-head">
+      <h2 class="section-title">${t("reports")}</h2>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="primary" onclick="generatePdfReport('DAILY')">📄 Daily PDF Report</button>
+        <button class="primary" onclick="generatePdfReport('MONTHLY')">📊 Monthly PDF Report</button>
+      </div>
+    </div>
+    <div class="kpi-grid">
+      <div class="kpi"><div class="kpi-label">Total Sales</div><div class="kpi-val mono">${fmtLKR(totalSales)}</div></div>
+      <div class="kpi"><div class="kpi-label">Gross Profit</div><div class="kpi-val mono">${hasPerm("view_profit") ? fmtLKR(grossProfit) : "Restricted"}</div></div>
+      <div class="kpi"><div class="kpi-label">Expenses</div><div class="kpi-val mono">${fmtLKR(totalExp)}</div></div>
+      <div class="kpi"><div class="kpi-label">Net Profit</div><div class="kpi-val mono">${hasPerm("view_profit") ? fmtLKR(netProfit) : "Restricted"}</div></div>
+      <div class="kpi"><div class="kpi-label">Stock Valuation</div><div class="kpi-val mono">${fmtLKR(stockVal)}</div></div>
+    </div>
+    <div class="card">
+      <h3>Generated Report History (${reportsMeta.length})</h3>
+      <table><thead><tr><th>Type</th><th>Period</th><th>Shop</th><th>Total Sales</th><th>Net Profit</th></tr></thead><tbody>
+        ${reportsMeta.slice().reverse().map(r => `<tr><td>${r.type}</td><td>${r.period}</td><td>${r.shopLabel}</td><td class="mono">${fmtLKR(r.totalSales)}</td><td class="mono">${fmtLKR(r.netProfit)}</td></tr>`).join("") || '<tr><td colspan="5" class="muted">No reports generated yet</td></tr>'}
+      </tbody></table>
+    </div>
+  `;
+}
+
+async function generatePdfReport(type) {
+  const period = type === "DAILY" ? todayStr() : monthStr();
+  const sales = scopedShopFilter(STATE.cache.sales || []).filter(s => s.status !== "VOID" && s.date.startsWith(period));
+  const expenses = scopedShopFilter(STATE.cache.expenses || []).filter(e => e.date.startsWith(period));
+  const cashSum = sales.reduce((a, s) => a + (s.paidCash || 0), 0);
+  const cardSum = sales.reduce((a, s) => a + (s.paidCard || 0), 0);
+  const creditSum = sales.reduce((a, s) => a + (s.paidCredit || 0), 0);
+  const totalSales = sales.reduce((a, s) => a + s.total, 0);
+  const grossProfit = sales.reduce((a, s) => a + s.profit, 0);
+  const totalExp = expenses.reduce((a, e) => a + e.amount, 0);
+  const netProfit = grossProfit - totalExp;
+  const shopLabel = STATE.activeShopId === "ALL" ? "All Shops Consolidated" : STATE.activeShopId;
+
+  const meta = { id: uid("rep"), type, period, shopLabel, totalSales, netProfit, createdAt: new Date().toISOString() };
+  await dbPut("reports_meta", meta);
+
+  const area = document.getElementById("printArea");
+  area.innerHTML = `
+    <div style="font-family:sans-serif;padding:24px;">
+      <h2>NEXORA SHOPMASTER POS — ${type} REPORT</h2>
+      <p><b>Shop:</b> ${escapeHtml(shopLabel)} | <b>Period:</b> ${period} | <b>Generated:</b> ${new Date().toLocaleString()}</p>
+      <table border="1" cellpadding="8" cellspacing="0" style="width:100%;border-collapse:collapse;">
+        <tr><td>Bills Count</td><td>${sales.length}</td><td>Total Sales</td><td>${fmtLKR(totalSales)}</td></tr>
+        <tr><td>Cash Sales</td><td>${fmtLKR(cashSum)}</td><td>Card Sales</td><td>${fmtLKR(cardSum)}</td></tr>
+        <tr><td>Credit Sales</td><td>${fmtLKR(creditSum)}</td><td>Expenses</td><td>${fmtLKR(totalExp)}</td></tr>
+        <tr><td>Gross Profit</td><td>${fmtLKR(grossProfit)}</td><td>Net Profit</td><td><b>${fmtLKR(netProfit)}</b></td></tr>
+      </table>
+    </div>
+  `;
+  area.classList.remove("hidden");
+  window.print();
+  setTimeout(() => area.classList.add("hidden"), 400);
+  renderActiveTab();
+}
+
+/* ---------------- 7. MULTI-SHOP MANAGEMENT ---------------- */
+function renderShops(container) {
+  const shops = STATE.cache.shops || [];
+  container.innerHTML = `
+    <div class="section-head"><h2 class="section-title">${t("shops")}</h2><button class="primary" onclick="openShopModal()">+ Add Shop</button></div>
+    <div class="grid-3">
+      ${shops.map(s => `
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;"><strong>${escapeHtml(s.name)}</strong><span class="badge ${s.active!==false?"ok":"bad"}">${s.active!==false?"ACTIVE":"INACTIVE"}</span></div>
+          <div class="muted">${escapeHtml(s.code)} • Prefix: ${escapeHtml(s.prefix)} • ${escapeHtml(s.receiptSize)}</div>
+          <div class="mono" style="margin:8px 0;">Cash: ${fmtLKR(s.cashBalance)}</div>
+          <button class="sm" onclick="openShopModal('${s.id}')">Edit Profile & Invoice</button>
+        </div>
+      `).join("")}
+    </div>
+  `;
+}
+
+function openShopModal(id = null) {
+  const s = id ? (STATE.cache.shops || []).find(x => x.id === id) : {};
+  openModal(`
+    <h3>${id ? "Edit Shop" : "Add New Shop"}</h3>
+    <div class="form-row"><div><label>Name</label><input id="shName" value="${escapeHtml(s.name||"")}" /></div><div><label>Code</label><input id="shCode" value="${escapeHtml(s.code||"")}" /></div></div>
+    <div class="form-row"><div><label>Prefix</label><input id="shPrefix" value="${escapeHtml(s.prefix||"NX-")}" /></div><div><label>Receipt Size</label><select id="shSize"><option ${s.receiptSize==="58mm"?"selected":""}>58mm</option><option ${s.receiptSize==="80mm"?"selected":""}>80mm</option><option ${s.receiptSize==="A4"?"selected":""}>A4</option></select></div></div>
+    <div class="form-row"><div><label>Address</label><input id="shAddr" value="${escapeHtml(s.address||"")}" /></div><div><label>Phone</label><input id="shPhone" value="${escapeHtml(s.phone1||"")}" /></div></div>
+    <div class="form-row"><div><label>Greeting</label><input id="shGreet" value="${escapeHtml(s.greeting||"Welcome!")}" /></div><div><label>Footer</label><input id="shFoot" value="${escapeHtml(s.footer||"Thank you!")}" /></div></div>
+    <div><label><input type="checkbox" id="shActive" ${s.active!==false?"checked":""} style="width:auto;min-height:auto;" /> Active</label></div>
+    <button class="primary" style="margin-top:12px;" onclick="saveShop('${id||""}')">Save Shop</button>
+  `);
+}
+
+async function saveShop(id) {
+  const existing = id ? (STATE.cache.shops || []).find(x => x.id === id) : null;
+  const obj = {
+    id: id || uid("shop"),
+    name: document.getElementById("shName").value.trim() || "New Shop",
+    code: document.getElementById("shCode").value.trim() || "SHOP_X",
+    prefix: document.getElementById("shPrefix").value.trim() || "NX-",
+    receiptSize: document.getElementById("shSize").value,
+    address: document.getElementById("shAddr").value.trim(),
+    phone1: document.getElementById("shPhone").value.trim(),
+    greeting: document.getElementById("shGreet").value.trim(),
+    footer: document.getElementById("shFoot").value.trim(),
+    active: document.getElementById("shActive").checked,
+    seq: existing?.seq || 1,
+    cashBalance: existing?.cashBalance || 0
+  };
+  await dbPut("shops", obj);
+  await writeAudit(id ? "SHOP_EDIT" : "SHOP_ADD", `Saved ${obj.name}`, obj.id);
+  closeModal(); renderShell();
+}
+
+/* ---------------- 8. USERS & RBAC ---------------- */
+function renderUsers(container) {
+  const users = STATE.cache.users || [];
+  container.innerHTML = `
+    <div class="section-head"><h2 class="section-title">${t("users")}</h2><button class="primary" onclick="openUserModal()">+ Create User</button></div>
+    <div class="card"><table><thead><tr><th>Username</th><th>Role</th><th>Shops</th><th>Status</th><th>Action</th></tr></thead><tbody>
+      ${users.map(u => `<tr><td>${escapeHtml(u.username)} (${escapeHtml(u.name)})</td><td>${u.role}</td><td>${(u.assignedShops||[]).join(", ")}</td><td>${u.active!==false?"Active":"Disabled"}</td><td>${u.username!=="admin"?`<button class="sm" onclick="toggleUserActive('${u.id}')">Toggle</button>`:""}</td></tr>`).join("")}
+    </tbody></table></div>
+  `;
+}
+
+function openUserModal() {
+  const shops = STATE.cache.shops || [];
+  openModal(`
+    <h3>Create User</h3>
+    <div class="form-row"><div><label>Name</label><input id="uName" /></div><div><label>Username</label><input id="uUser" /></div></div>
+    <div class="form-row"><div><label>Password</label><input id="uPass" type="password" value="12345" /></div><div><label>Role</label><select id="uRole"><option value="CASHIER">CASHIER</option><option value="SHOP_ADMIN">SHOP_ADMIN</option></select></div></div>
+    <label>Assign Shops</label>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:10px;">
+      ${shops.map(s => `<label style="display:inline-flex;gap:4px;"><input type="checkbox" class="uShopChk" value="${s.id}" checked style="width:auto;min-height:auto;" /> ${escapeHtml(s.name)}</label>`).join("")}
+    </div>
+    <label>Permissions</label>
+    <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-bottom:12px;">
+      ${PERMISSIONS.map(p => `<label style="display:inline-flex;gap:6px;"><input type="checkbox" class="uPermChk" value="${p}" ${["new_billing","view_own_bills","view_stock","print_bills"].includes(p)?"checked":""} style="width:auto;min-height:auto;" /> ${p}</label>`).join("")}
+    </div>
+    <button class="primary" onclick="saveUser()">Create User</button>
+  `);
+}
+
+async function saveUser() {
+  const username = document.getElementById("uUser").value.trim().toLowerCase();
+  const password = document.getElementById("uPass").value;
+  if (!username || password.length < 4) return toast("Provide username & password", "err");
+  const salt = uid("salt");
+  const passwordHash = await hashPassword(password, salt);
+  const assignedShops = [...document.querySelectorAll(".uShopChk:checked")].map(x => x.value);
+  const perms = Object.fromEntries(PERMISSIONS.map(p => [p, false]));
+  document.querySelectorAll(".uPermChk:checked").forEach(x => perms[x.value] = true);
+
+  await dbPut("users", {
+    id: uid("usr"), username, name: document.getElementById("uName").value.trim() || username,
+    role: document.getElementById("uRole").value, salt, passwordHash,
+    mustChangePassword: false, active: true, assignedShops, permissions: perms
+  });
+  await writeAudit("USER_CREATE", `Created ${username}`);
+  closeModal(); renderActiveTab();
+}
+
+async function toggleUserActive(id) {
+  const u = (STATE.cache.users || []).find(x => x.id === id);
+  if (!u) return;
+  u.active = u.active === false ? true : false;
+  await dbPut("users", u);
+  renderActiveTab();
+}
+
+/* ---------------- 9. PORTABLE DATA FOLDER & MIGRATION ---------------- */
+function renderPortability(container) {
+  container.innerHTML = `
+    <div class="section-head"><h2 class="section-title">${t("portability")}</h2></div>
+    <div class="grid-2">
+      <div class="card">
+        <h3>Export Portable Data Bundle</h3>
+        <p class="muted">Includes SHA-256 integrity manifest, duplicate-import guard, shops, users, products, sales, ledgers, and reports. Works on Android & Windows.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="primary" onclick="exportPortableBundle()">⬇ Export JSON Bundle</button>
+          ${"showDirectoryPicker" in window ? `<button onclick="exportToFolderFSA()">📁 Export to Folder (FS API)</button>` : ""}
+        </div>
+      </div>
+      <div class="card">
+        <h3>Connect / Restore Data Bundle</h3>
+        <p class="muted">Verify checksum before restoring. Never deletes original folder automatically.</p>
+        <input type="file" accept=".json" onchange="importPortableBundle(this.files[0])" />
+      </div>
+    </div>
+  `;
+}
+
+async function buildBundleObject() {
+  const payload = {};
+  let recordCount = 0;
+  for (const s of STORES) {
+    const rows = await getAll(s);
+    payload[s] = rows;
+    recordCount += rows.length;
+  }
+  const bodyStr = JSON.stringify(payload);
+  const checksum = await sha256Hex(bodyStr);
+  return {
+    app: "NEXORA SHOPMASTER POS",
+    version: "1.0.0",
+    bundleId: uid("bnd"),
+    exportedAt: new Date().toISOString(),
+    shopCount: (payload.shops || []).length,
+    recordCount,
+    checksum,
+    data: payload
+  };
+}
+
+async function exportPortableBundle() {
+  const bundle = await buildBundleObject();
+  downloadFile(`NEXORA_POS_BACKUP_${todayStr()}.json`, JSON.stringify(bundle, null, 2), "application/json");
+  await dbPut("backups_meta", { id: bundle.bundleId, date: bundle.exportedAt, records: bundle.recordCount, checksum: bundle.checksum });
+  await writeAudit("BACKUP_EXPORT", `Exported ${bundle.recordCount} records`);
+  toast("Portable backup exported", "ok");
+}
+
+async function exportToFolderFSA() {
+  try {
+    const dirHandle = await window.showDirectoryPicker();
+    const bundle = await buildBundleObject();
+    const fileHandle = await dirHandle.getFileHandle(`NEXORA_BACKUP_${todayStr()}.json`, { create: true });
+    const writable = await fileHandle.createWritable();
+    await writable.write(JSON.stringify(bundle, null, 2));
+    await writable.close();
+    toast("Exported to selected folder", "ok");
+  } catch (e) {
+    toast("Folder export cancelled or unsupported: " + e.message, "err");
+  }
+}
+
+async function importPortableBundle(file) {
+  if (!file) return;
+  try {
+    const bundle = JSON.parse(await file.text());
+    if (!bundle?.data || !bundle?.checksum) return toast("Invalid backup manifest", "err");
+    const calc = await sha256Hex(JSON.stringify(bundle.data));
+    if (calc !== bundle.checksum) return toast("Checksum verification FAILED! File corrupted.", "err");
+    if (STATE.importedBundles.includes(bundle.bundleId)) {
+      if (!confirm("Duplicate bundle detected. Import again anyway?")) return;
+    }
+    if (!confirm(`Verify OK: ${bundle.shopCount} shops, ${bundle.recordCount} records. Restore now?`)) return;
+
+    for (const s of STORES) {
+      const rows = bundle.data[s] || [];
+      for (const row of rows) await dbPut(s, row);
+    }
+    STATE.importedBundles.push(bundle.bundleId);
+    localStorage.setItem("nexora_imported_bundles", JSON.stringify(STATE.importedBundles));
+    await writeAudit("BACKUP_RESTORE", `Restored ${bundle.bundleId}`);
+    toast("Data restored & verified", "ok");
+    await renderShell();
+  } catch (e) {
+    toast("Import error: " + e.message, "err");
+  }
+}
+
+function downloadFile(filename, content, mime) {
+  const blob = new Blob([content], { type: mime });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+}
+
+/* ---------------- 10. AUDIT LOGS ---------------- */
+function renderAudit(container) {
+  const logs = (STATE.cache.audit_logs || []).slice().reverse().slice(0, 120);
+  container.innerHTML = `
+    <div class="section-head"><h2 class="section-title">${t("audit")}</h2></div>
+    <div class="card" style="overflow:auto;"><table><thead><tr><th>Time</th><th>User</th><th>Shop</th><th>Action</th><th>Details</th></tr></thead><tbody>
+      ${logs.map(l => `<tr><td class="mono">${l.timestamp.slice(0,19).replace("T"," ")}</td><td>${escapeHtml(l.username)}</td><td>${escapeHtml(l.shopId||"ALL")}</td><td><span class="badge">${escapeHtml(l.action)}</span></td><td>${escapeHtml(l.details)}</td></tr>`).join("")}
+    </tbody></table></div>
+  `;
+}
+
+/* ---------------- MODAL ---------------- */
+function openModal(html) {
+  document.getElementById("modalBox").innerHTML = html;
+  document.getElementById("modalBackdrop").classList.remove("hidden");
+}
+function closeModal() {
+  stopScanner();
+  document.getElementById("modalBackdrop").classList.add("hidden");
+}
+
+/* ---------------- BOOT ---------------- */
+(async function init() {
+  setTheme(STATE.theme);
+  setLang(STATE.lang);
+  setLayout(STATE.layout);
+  STATE.db = await openDB();
+  await seedInitialData();
+  window.addEventListener("online", () => toast("Online", "ok"));
+  window.addEventListener("offline", () => toast("Offline mode active", "ok"));
+})();
 </script>
 </body>
 </html>
